@@ -29,13 +29,26 @@ const toObjects = (rs: ResultSet) =>
 export function openLibsql(client: Client = sharedClient()): SQLiteDatabase {
   let tx: Transaction | null = null;
   const exec = () => tx ?? client;
-  const run = (sql: string, args: unknown[] = []) => exec().execute({ sql, args: toArgs(args) });
+  // Hosted libSQL refuses PRAGMA user_version, so the schema version lives in a table instead.
+  const META = 'CREATE TABLE IF NOT EXISTS _schema_meta (key TEXT PRIMARY KEY, value INTEGER NOT NULL)';
+  const run = async (sql: string, args: unknown[] = []): Promise<ResultSet> => {
+    const write = /^\s*PRAGMA\s+user_version\s*=\s*(\d+)\s*;?\s*$/i.exec(sql);
+    if (write) {
+      await exec().execute(META);
+      return exec().execute({ sql: "INSERT OR REPLACE INTO _schema_meta (key, value) VALUES ('user_version', ?)", args: [Number(write[1])] });
+    }
+    if (/^\s*PRAGMA\s+user_version\s*;?\s*$/i.test(sql)) {
+      await exec().execute(META);
+      return exec().execute("SELECT COALESCE((SELECT value FROM _schema_meta WHERE key = 'user_version'), 0) AS user_version");
+    }
+    return exec().execute({ sql, args: toArgs(args) });
+  };
 
   const adapter = {
     async execAsync(sql: string) {
       for (const statement of splitStatements(sql)) {
         try {
-          await exec().execute(statement);
+          await run(statement);
         } catch (error) {
           // Connection tuning (WAL, cache sizes...) is the hosted database's business, not an error.
           if (/^\s*PRAGMA\s+(journal_mode|synchronous|busy_timeout|temp_store|foreign_keys|optimize)\b/i.test(statement)) continue;
