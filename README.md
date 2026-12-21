@@ -13,6 +13,22 @@ Android, iOS and the web with Expo and SQLite. Each device or browser profile ke
 
 The screenshots use sample records and show the previous visual theme. The current UI uses navy, electric blue and lime with illustrated panels and animated interactions. See also the previous [sign-in screen](docs/screenshots/sign-in.jpg).
 
+## Architecture
+
+```
+Android / iOS / web app  ──HTTPS──▶  /api/rpc (Vercel function)  ──▶  Turso (libSQL) database
+```
+
+- The screens call the same service functions as before (`src/services/*`, `src/db/repository`). On the
+  device those are thin stubs that send the call to `POST /api/rpc`; the real code (`*.impl.ts`) runs only on the server.
+- The server signs you in (PBKDF2 password check), issues a 12-hour token, and re-reads your role from the
+  database on every request, so permissions and deactivated accounts are enforced server-side. The SQL
+  console and database maintenance are administrator-only.
+- Transactions (checkout, refunds, stock) run on the server next to the database, so two devices selling the
+  same batch cannot oversell it; the schema's triggers and constraints still apply.
+- Screens re-read the data every 20 seconds, so changes made on another device appear without reloading.
+- The schema is created and upgraded automatically on the first request.
+
 ## Run locally
 
 Use Node.js 24.3+ (recommended) or Node.js 22.13+ on the 22.x release line.
@@ -22,30 +38,35 @@ npm ci
 npm run web
 ```
 
-For Android or iOS, run `npm start` and open the project in Expo Go or use an emulator or simulator.
+`npm run web` serves only the app. To run the API too, use the Vercel CLI, which also serves `/api`:
+
+```sh
+npx vercel dev
+```
+
+Without `TURSO_DATABASE_URL` the API uses a local file (`data/pharmacare.db`) when run outside Vercel.
+Set `AUTH_SECRET` (any long random string) in `.env.local`; see [.env.example](.env.example).
+
+For Android or iOS, set `EXPO_PUBLIC_API_URL` to your deployment's address (for example
+`https://your-project.vercel.app`), run `npm start` and open the project in Expo Go or an emulator.
 On a fresh database, create the first administrator. Set the pharmacy name under **More → Settings**,
 then receive stock for the preloaded medicines or add your own products. Use **More → Staff accounts** to add a pharmacist or cashier.
 
-Every new or existing workspace automatically receives 24 real product listings from [eMonos](https://emonos.mn/), including paracetamol, ibuprofen, amoxicillin and vitamins.
+Every database automatically receives 24 real product listings from [eMonos](https://emonos.mn/), including paracetamol, ibuprofen, amoxicillin and vitamins.
 The snapshot includes listed package prices as of December 7, 2026 and starts each product at zero stock. Existing medicines and edited prices are preserved.
 Each matching medicine's detail sheet links to the original listing. Administrators can also choose **Medicines → Import eMonos catalog** to add any missing entries.
 The [catalog data](src/db/emonosCatalog.ts) records the eMonos product ID for each entry.
 
-To try the app with sample inventory and sales, start Expo in demo mode and choose **Use a sample account** on the sign-in screen.
+### Demo mode
 
-```sh
-EXPO_PUBLIC_DEMO_MODE=1 npm run web
-```
-
-This uses `pharmacare-demo.db`, a separate SQLite database.
+For a throw-away demo database with sample inventory and sales, run the server with `DEMO_MODE=1` and the app with
+`EXPO_PUBLIC_DEMO_MODE=1`, then choose **Use a sample account** on the sign-in screen. Never enable this on a real pharmacy's database.
 
 | Sample staff | Role | Username | Demo password |
 | --- | --- | --- | --- |
 | Temuujin | Administrator | `temuujin` | `admin123` |
 | Khosbayar | Pharmacist | `khosbayar` | `pharm123` |
 | Munkhbileg | Cashier | `munkhbileg` | `cashier123` |
-
-Unchanged legacy sample accounts are renamed on upgrade while keeping their IDs, passwords and sales history. Customized profiles are preserved. Non-demo workspaces still create their own first administrator.
 
 ## Workflows
 
@@ -60,7 +81,17 @@ Unchanged legacy sample accounts are renamed on upgrade while keeping their IDs,
 Language and theme can be switched from the app bar, desktop sidebar, or Settings. Mongolian is the default.
 The interface also supports English, and choices are saved on the device.
 
-## Checks and web export
+## Deploy to Vercel
+
+1. Create a database: `turso db create pharmacare`, then `turso db show pharmacare --url` and `turso db tokens create pharmacare`
+   (or add Turso from the Vercel Marketplace, which sets the variables for you).
+2. In the Vercel project, add the environment variables `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` and `AUTH_SECRET`.
+3. Deploy: `npx vercel deploy --prod` (or push to the connected branch).
+
+Vercel builds the web app into `dist/` and serves `api/rpc.ts` as the backend. Backups and point-in-time restore
+are managed in the Turso dashboard.
+
+## Checks
 
 ```sh
 npm test
@@ -69,9 +100,6 @@ npm run lint
 npx expo export --platform web
 ```
 
-Vercel serves the export from `dist/`. Keep the cross-origin headers in [vercel.json](vercel.json) so the browser
-can run the SQLite WebAssembly worker. From a checkout already linked to the Vercel project, run `npx vercel deploy --prod`. Thank You!
-
 ## Project layout
 
 | Path | Contents |
@@ -79,8 +107,10 @@ can run the SQLite WebAssembly worker. From a checkout already linked to the Ver
 | `App.tsx`, `src/screens/` | App shell, sign-in and pharmacy screens |
 | `src/components/`, `src/theme.tsx` | Shared controls, typography and colour |
 | `src/i18n/locales/` | Mongolian and English interface strings |
-| `src/db/` | SQLite schema, migrations, queries and sample data |
-| `src/services/` | Checkout, inventory, permissions and backups |
+| `api/rpc.ts`, `server/` | Vercel function, sign-in tokens and the libSQL adapter |
+| `src/db/` | SQLite schema, migrations, queries and sample data (`*.impl.ts` run on the server) |
+| `src/rpc/` | Client that sends service calls to the API |
+| `src/services/` | Checkout, inventory, permissions and accounts |
 | `tests/` | Database, workflow and translation tests |
 
 Bundled blister-pack photo by [Melany](https://unsplash.com/photos/a-close-up-of-a-pack-of-pills-on-a-table-VK8-NUvKdqQ).

@@ -1,4 +1,5 @@
-import { useSQLiteContext, type SQLiteDatabase } from 'expo-sqlite';
+import type { SQLiteDatabase } from 'expo-sqlite';
+import { useSQLiteContext } from './remoteDb';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
 import { friendlyError } from './errors';
@@ -15,6 +16,13 @@ const DataContext = createContext<DataContextValue>({ version: 0, notifyChange: 
 export function DataProvider({ children }: { children: ReactNode }) {
   const [version, setVersion] = useState(0);
   const notifyChange = useCallback(() => setVersion((v) => v + 1), []);
+  // Other devices write to the same database: re-read now and then so every device shows the same data.
+  useEffect(() => {
+    const timer = setInterval(() => {
+      if (typeof document === 'undefined' || document.visibilityState === 'visible') setVersion((v) => v + 1);
+    }, 20_000);
+    return () => clearInterval(timer);
+  }, []);
   const value = useMemo(() => ({ version, notifyChange }), [version, notifyChange]);
   return <DataContext.Provider value={value}>{children}</DataContext.Provider>;
 }

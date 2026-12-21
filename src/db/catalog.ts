@@ -1,6 +1,6 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
-import { getSettings } from '../services/settings';
+import { getSettings } from '../services/settings.impl';
 import { emonosCategories, emonosProducts } from './emonosCatalog';
 
 /** Inner catalog insert shared by migrations and the permission-checked manual importer. */

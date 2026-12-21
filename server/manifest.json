@@ -1,0 +1,248 @@
+{
+ "repository": [
+  {
+   "name": "listCategories",
+   "actor": false
+  },
+  {
+   "name": "listSuppliers",
+   "actor": false
+  },
+  {
+   "name": "listMedicines",
+   "actor": false
+  },
+  {
+   "name": "listBatches",
+   "actor": false
+  },
+  {
+   "name": "getBatch",
+   "actor": false
+  },
+  {
+   "name": "listMovements",
+   "actor": false
+  },
+  {
+   "name": "listCustomers",
+   "actor": false
+  },
+  {
+   "name": "listOrders",
+   "actor": false
+  },
+  {
+   "name": "getOrderDetail",
+   "actor": false
+  },
+  {
+   "name": "listUsers",
+   "actor": false
+  },
+  {
+   "name": "getDashboard",
+   "actor": false
+  },
+  {
+   "name": "integrityIssues",
+   "actor": false
+  },
+  {
+   "name": "databaseCounts",
+   "actor": false
+  }
+ ],
+ "settings": [
+  {
+   "name": "getSettings",
+   "actor": false
+  },
+  {
+   "name": "updateSetting",
+   "actor": true
+  }
+ ],
+ "sqlRunner": [
+  {
+   "name": "runScript",
+   "actor": false
+  },
+  {
+   "name": "addHistory",
+   "actor": false
+  },
+  {
+   "name": "listHistory",
+   "actor": false
+  },
+  {
+   "name": "clearHistory",
+   "actor": false
+  },
+  {
+   "name": "listTables",
+   "actor": false
+  },
+  {
+   "name": "describeTable",
+   "actor": false
+  },
+  {
+   "name": "readTablePage",
+   "actor": false
+  },
+  {
+   "name": "listTriggers",
+   "actor": false
+  },
+  {
+   "name": "explainQueryPlan",
+   "actor": false
+  },
+  {
+   "name": "databaseInfo",
+   "actor": false
+  },
+  {
+   "name": "checkDatabase",
+   "actor": false
+  },
+  {
+   "name": "optimizeDatabase",
+   "actor": false
+  },
+  {
+   "name": "compactDatabase",
+   "actor": false
+  }
+ ],
+ "inventory": [
+  {
+   "name": "receiveBatch",
+   "actor": true
+  },
+  {
+   "name": "adjustStock",
+   "actor": true
+  },
+  {
+   "name": "writeOffStock",
+   "actor": true
+  },
+  {
+   "name": "setBatchActive",
+   "actor": true
+  }
+ ],
+ "catalog": [
+  {
+   "name": "createCategory",
+   "actor": true
+  },
+  {
+   "name": "updateCategory",
+   "actor": true
+  },
+  {
+   "name": "setCategoryActive",
+   "actor": true
+  },
+  {
+   "name": "createMedicine",
+   "actor": true
+  },
+  {
+   "name": "updateMedicine",
+   "actor": true
+  },
+  {
+   "name": "setMedicineActive",
+   "actor": true
+  },
+  {
+   "name": "importEmonosMedicines",
+   "actor": true
+  },
+  {
+   "name": "createSupplier",
+   "actor": true
+  },
+  {
+   "name": "updateSupplier",
+   "actor": true
+  },
+  {
+   "name": "setSupplierActive",
+   "actor": true
+  },
+  {
+   "name": "createCustomer",
+   "actor": true
+  },
+  {
+   "name": "updateCustomer",
+   "actor": true
+  },
+  {
+   "name": "deleteCustomer",
+   "actor": true
+  }
+ ],
+ "sales": [
+  {
+   "name": "checkout",
+   "actor": true
+  },
+  {
+   "name": "recordPrescription",
+   "actor": true
+  },
+  {
+   "name": "refundOrder",
+   "actor": true
+  }
+ ],
+ "users": [
+  {
+   "name": "login",
+   "actor": false
+  },
+  {
+   "name": "hasAccounts",
+   "actor": false
+  },
+  {
+   "name": "createFirstAdministrator",
+   "actor": false
+  },
+  {
+   "name": "createUser",
+   "actor": true
+  },
+  {
+   "name": "updateUser",
+   "actor": true
+  },
+  {
+   "name": "setUserActive",
+   "actor": true
+  },
+  {
+   "name": "resetPassword",
+   "actor": true
+  }
+ ],
+ "migrations": [
+  {
+   "name": "resetDatabase",
+   "actor": false
+  }
+ ],
+ "reports": [
+  {
+   "name": "runReport",
+   "actor": true
+  }
+ ]
+}

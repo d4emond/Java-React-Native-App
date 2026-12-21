@@ -4,7 +4,6 @@ import { IBMPlexSans_500Medium } from '@expo-google-fonts/ibm-plex-sans/500Mediu
 import { IBMPlexSans_600SemiBold } from '@expo-google-fonts/ibm-plex-sans/600SemiBold';
 import { IBMPlexSans_700Bold } from '@expo-google-fonts/ibm-plex-sans/700Bold';
 import { loadAsync } from 'expo-font';
-import { SQLiteProvider } from 'expo-sqlite';
 import { StatusBar } from 'expo-status-bar';
 import { Component, Suspense, useEffect, useState, type ComponentType, type ReactNode } from 'react';
 import { ActivityIndicator, Animated, Platform, ScrollView, StyleSheet, useWindowDimensions, View, type LayoutChangeEvent } from 'react-native';
@@ -17,7 +16,6 @@ import { ToastProvider } from './src/components/feedback';
 import { duration, timing, useAnimatedNumber, useIndicator, usePop, useReducedMotion } from './src/components/motion';
 import { focusRing, Icon, IconButton, PressableScale, type IconName, type PressState } from './src/components/ui';
 import { DataProvider, ScreenActivity } from './src/db/DataContext';
-import { activeDatabaseName, initDatabase } from './src/db/open';
 import { I18nProvider, useI18n, type TranslationKey } from './src/i18n';
 import { DashboardScreen } from './src/screens/DashboardScreen';
 import { InventoryScreen } from './src/screens/InventoryScreen';
@@ -50,7 +48,7 @@ export default function App() {
         <SafeAreaProvider>
           <StartupBoundary>
             <Suspense fallback={<StartupStatus />}>
-              <SQLiteProvider databaseName={activeDatabaseName} onInit={initDatabase} useSuspense>
+              <>
                 <DataProvider>
                   <ToastProvider>
                     <SessionProvider>
@@ -60,7 +58,7 @@ export default function App() {
                     </SessionProvider>
                   </ToastProvider>
                 </DataProvider>
-              </SQLiteProvider>
+              </>
             </Suspense>
           </StartupBoundary>
         </SafeAreaProvider>

@@ -1,9 +1,9 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
-import { insertBatch } from '../services/inventory';
+import { insertBatch } from '../services/inventory.impl';
 import type { Role, SessionUser } from '../services/permissions';
-import { applyRefund, recordSale, type PaymentMethod } from '../services/sales';
-import { insertUser } from '../services/users';
+import { applyRefund, recordSale, type PaymentMethod } from '../services/sales.impl';
+import { insertUser } from '../services/users.impl';
 import { sampleCategories, sampleMedicines } from './sampleCatalog';
 
 // Demo data. Runs inside migrate()'s transaction and goes through the same inner service functions

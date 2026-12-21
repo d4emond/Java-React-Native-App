@@ -1,6 +1,12 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
 let queue: Promise<unknown> = Promise.resolve();
+let serialize = true;
+
+/** The app (client) turns this off: its reads go to the server, which runs its own transactions. */
+export function disableSerialization() {
+  serialize = false;
+}
 
 /**
  * Runs `task` after every task queued before it on the app's connection has finished.
@@ -13,6 +19,7 @@ let queue: Promise<unknown> = Promise.resolve();
  * Never call `serialized` or `runInTransaction` from inside a queued task: it would wait for itself.
  */
 export function serialized<T>(task: () => Promise<T>): Promise<T> {
+  if (!serialize) return task();
   const next = queue.then(task, task);
   queue = next.catch(() => undefined);
   return next;

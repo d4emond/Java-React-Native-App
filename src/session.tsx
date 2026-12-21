@@ -1,7 +1,8 @@
-import { useSQLiteContext } from 'expo-sqlite';
+import { useSQLiteContext } from './db/remoteDb';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 import { friendlyError } from './db/errors';
+import { clearSession } from './rpc/client';
 import { serialized } from './db/transaction';
 import { getSettings } from './services/settings';
 import type { SessionUser } from './services/permissions';
@@ -81,7 +82,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     },
     [db, login, retrySetupCheck]
   );
-  const logout = useCallback(() => setUser(null), []);
+  const logout = useCallback(() => {
+    clearSession();
+    setUser(null);
+  }, []);
   const touch = useCallback(() => {
     lastActivity.current = Date.now();
   }, []);
@@ -90,7 +94,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     if (!user) return;
     const timer = setInterval(async () => {
       const { auto_lock_minutes } = await getSettings(db);
-      if (Date.now() - lastActivity.current > auto_lock_minutes * 60_000) setUser(null);
+      if (Date.now() - lastActivity.current > auto_lock_minutes * 60_000) {
+        clearSession();
+        setUser(null);
+      }
     }, 30_000);
     return () => clearInterval(timer);
   }, [db, user]);

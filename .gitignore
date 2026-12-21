@@ -74,3 +74,9 @@ Desktop.ini
 
 # Vercel project link (created by `vercel link`)
 .vercel
+
+# local development database and secrets
+/data/
+.env
+.env.local
+.vercel

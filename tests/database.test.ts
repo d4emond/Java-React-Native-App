@@ -7,16 +7,16 @@ import { describe, test } from 'node:test';
 
 import type { SQLiteDatabase } from 'expo-sqlite';
 
-import { MIGRATIONS, migrate, NewerSchemaError, resetDatabase, SCHEMA_VERSION, schemaVersion } from '../src/db/migrations';
+import { MIGRATIONS, migrate, NewerSchemaError, resetDatabase, SCHEMA_VERSION, schemaVersion } from '../src/db/migrations.impl';
 import { DEFAULT_SETTINGS, TRIGGERS_SQL, VIEWS_SQL } from '../src/db/schema';
 import { DEMO_ACCOUNTS, seed } from '../src/db/seed';
 import { emonosProducts } from '../src/db/emonosCatalog';
 import { insertEmonosCatalog } from '../src/db/catalog';
-import { checkDatabase, compactDatabase, databaseInfo, explainQueryPlan, optimizeDatabase } from '../src/db/sqlRunner';
+import { checkDatabase, compactDatabase, databaseInfo, explainQueryPlan, optimizeDatabase } from '../src/db/sqlRunner.impl';
 import { runInTransaction, serialized } from '../src/db/transaction';
 import { setLanguage } from '../src/i18n/core';
-import { sellableBatches } from '../src/services/sales';
-import { createFirstAdministrator, hasAccounts, login } from '../src/services/users';
+import { sellableBatches } from '../src/services/sales.impl';
+import { createFirstAdministrator, hasAccounts, login } from '../src/services/users.impl';
 import { ValidationError } from '../src/services/validate';
 import { openTestDb } from './nodeDb';
 
@@ -175,7 +175,12 @@ describe('migrations', () => {
     const db = openTestDb();
     await migrate(db);
     await db.execAsync("CREATE TABLE scratch (x); DELETE FROM customers WHERE customer_id NOT IN (SELECT customer_id FROM orders WHERE customer_id IS NOT NULL) AND customer_id NOT IN (SELECT customer_id FROM prescriptions WHERE customer_id IS NOT NULL);");
-    await resetDatabase(db);
+    process.env.DEMO_MODE = '1'; // the server re-seeds sample data only in demo mode
+    try {
+      await resetDatabase(db);
+    } finally {
+      delete process.env.DEMO_MODE;
+    }
     assert.equal(await exists(db, 'table', 'scratch'), false);
     assert.equal(await count(db, 'customers'), 6);
     assert.equal(await schemaVersion(db), SCHEMA_VERSION);

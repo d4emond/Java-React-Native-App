@@ -6,7 +6,7 @@ import { DataTable } from '../../components/DataTable';
 import { SelectField } from '../../components/SelectField';
 import { Card, Chip, EmptyState, ErrorBanner, LoadingState } from '../../components/ui';
 import { useDbQuery } from '../../db/DataContext';
-import { REPORTS } from '../../db/reports';
+import { REPORTS, runReport } from '../../db/reports';
 import { shortDate, todayIso } from '../../format';
 import { useI18n, tryT, type TranslationKey } from '../../i18n';
 import { can } from '../../services/permissions';
@@ -34,7 +34,7 @@ export function ReportsScreen() {
   const report = reports.find((r) => r.id === selected);
   const range = { from: todayIso(-days), to: todayIso() };
   // `language` is a dependency so the summary line (built inside the report) is rebuilt on a language switch.
-  const { data, error } = useDbQuery((db) => (report ? report.run(db, range) : Promise.resolve(null)), [selected, days, language]);
+  const { data, error } = useDbQuery((db) => (report ? runReport(db, user, report.id, range) : Promise.resolve(null)), [selected, days, language]);
 
   const columnLabel = (column: string) => tryT(`reportCol.${column}`) ?? column;
   const cell = (column: string, value: unknown) => {

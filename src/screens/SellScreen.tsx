@@ -1,4 +1,4 @@
-import { useSQLiteContext } from 'expo-sqlite';
+import { useSQLiteContext } from '../db/remoteDb';
 import { useRef, useState } from 'react';
 import { Animated, FlatList, Platform, ScrollView, useWindowDimensions, View } from 'react-native';
 

@@ -5,19 +5,19 @@ import { beforeEach, describe, test } from 'node:test';
 
 import type { SQLiteDatabase } from 'expo-sqlite';
 
-import { getDashboard, getOrderDetail, integrityIssues, listMedicines } from '../src/db/repository';
-import { REPORTS } from '../src/db/reports';
+import { getDashboard, getOrderDetail, integrityIssues, listMedicines } from '../src/db/repository.impl';
+import { REPORTS } from '../src/db/reports.impl';
 import { setLanguage } from '../src/i18n/core';
-import { migrate } from '../src/db/migrations';
+import { migrate } from '../src/db/migrations.impl';
 import { DEMO_ACCOUNTS } from '../src/db/seed';
 import { emonosProductUrl } from '../src/db/emonosCatalog';
 import { BUSINESS_TABLES } from '../src/db/schema';
-import { createMedicine, importEmonosMedicines, updateMedicine } from '../src/services/catalog';
-import { adjustStock, insertBatch, receiveBatch, writeOffStock } from '../src/services/inventory';
+import { createMedicine, importEmonosMedicines, updateMedicine } from '../src/services/catalog.impl';
+import { adjustStock, insertBatch, receiveBatch, writeOffStock } from '../src/services/inventory.impl';
 import { hashPassword, pbkdf2Sha256, sha256, toHex, verifyPassword } from '../src/services/password';
 import { PermissionError, type SessionUser } from '../src/services/permissions';
-import { checkout, recordPrescription, refundOrder } from '../src/services/sales';
-import { createUser, login, setUserActive, updateUser } from '../src/services/users';
+import { checkout, recordPrescription, refundOrder } from '../src/services/sales.impl';
+import { createUser, login, setUserActive, updateUser } from '../src/services/users.impl';
 import { openTestDb } from './nodeDb';
 
 // The business rules are asserted against their English messages; i18n.test.ts covers the other language.

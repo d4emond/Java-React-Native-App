@@ -1,4 +1,4 @@
-import type { DosageForm } from '../services/catalog';
+import type { DosageForm } from '../services/catalog.impl';
 
 export const EMONOS_CATALOG_DATE = '2026-12-07';
 
