@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react';
 import { ScrollView, useWindowDimensions, View } from 'react-native';
 
+import { percentChange } from '../charts';
 import { FormGlyph } from '../components/brand';
 import { CareArtwork } from '../components/CareArtwork';
+import { ColumnChart } from '../components/charts';
 import { Enter } from '../components/motion';
 import { Text } from '../components/Text';
 import {
@@ -11,7 +13,7 @@ import {
 } from '../components/ui';
 import { useDbQuery } from '../db/DataContext';
 import { getDashboard } from '../db/repository';
-import { dateTime, daysLabel, formatNumber, longDate, medicineLabel, money, shortDate } from '../format';
+import { axisDate, dateTime, daysLabel, formatNumber, longDate, medicineLabel, money, shortDate } from '../format';
 import { useI18n } from '../i18n';
 import { can } from '../services/permissions';
 import { getSettings } from '../services/settings';
@@ -127,7 +129,7 @@ export function DashboardScreen({ onNavigate }: { onNavigate: Navigate }) {
               <Text style={[styles.welcomeTitle, compact && styles.welcomeTitleCompact]}>{t('dashboard.welcome')}</Text>
               <Text style={styles.welcomeHint}>{t('dashboard.welcomeHint')}</Text>
             </View>
-            {compact ? null : <CareArtwork small />}
+            {compact ? null : <View style={styles.welcomeArt}><CareArtwork small /></View>}
           </Enter>
           <Text accessibilityRole="header" aria-level={2} style={styles.sectionLabel}>{t('dashboard.snapshot')}</Text>
           <View style={[styles.metricGrid, wide && styles.metricGridWide]}>
@@ -185,6 +187,34 @@ function DashboardPanels({
   const { t } = useI18n();
   const { colors } = useTheme();
   const styles = useStyles();
+
+  const week = data.trend.slice(-7);
+  const weekNet = week.reduce((sum, day) => sum + day.net, 0);
+  const change = percentChange(weekNet, data.trend.slice(0, -7).reduce((sum, day) => sum + day.net, 0));
+  const trendTitle = ownOnly ? t('dashboard.myTrend') : t('dashboard.trend');
+  const trendPanel = (
+    <Panel title={trendTitle} icon="bar-chart-outline">
+      <View style={styles.trend}>
+        <View style={styles.trendHead}>
+          <Text style={styles.trendTotal}>{money(weekNet)}</Text>
+          {change === null ? null : (
+            <View style={styles.trendChange}>
+              <Icon name={change < 0 ? 'arrow-down' : 'arrow-up'} size={14} color={change < 0 ? colors.danger : colors.success} />
+              <Text style={styles.trendNote}>{t('dashboard.trendChange', { change: `${change > 0 ? '+' : ''}${change}%` })}</Text>
+            </View>
+          )}
+        </View>
+        <ColumnChart
+          points={week.map((day) => ({ key: day.date, value: day.net }))}
+          title={trendTitle}
+          format={money}
+          name={shortDate}
+          tick={axisDate}
+          height={150}
+        />
+      </View>
+    </Panel>
+  );
 
   const recentPanel = (
     <Panel
@@ -310,6 +340,7 @@ function DashboardPanels({
     return (
       <View style={styles.column}>
         {attentionPanel}
+        {trendPanel}
         {recentPanel}
         {stockPanel}
         {expiryPanel}
@@ -320,6 +351,7 @@ function DashboardPanels({
   return (
     <View style={styles.panelGrid}>
       <View style={[styles.column, styles.columnPrimary]}>
+        {trendPanel}
         {recentPanel}
         {stockPanel}
       </View>
@@ -392,9 +424,10 @@ const useStyles = makeStyles((colors) => ({
   actionsWide: { justifyContent: 'flex-end' },
   compactPrimary: { flexBasis: '100%' },
   compactAction: { flexGrow: 1, flexBasis: 140, paddingHorizontal: 9 },
-  welcome: { backgroundColor: forest.surface, borderRadius: 24, paddingLeft: 28, paddingRight: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', overflow: 'hidden', minHeight: 166, borderWidth: 1, borderColor: forest.line },
+  welcome: { backgroundColor: forest.surface, borderRadius: 24, paddingLeft: 28, paddingRight: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', overflow: 'hidden', minHeight: 136, borderWidth: 1, borderColor: forest.line },
   welcomeCompact: { padding: 20, minHeight: 162 },
-  welcomeCopy: { flex: 1, gap: 9, paddingVertical: 22 },
+  welcomeArt: { height: 136, justifyContent: 'center' },
+  welcomeCopy: { flex: 1, gap: 7, paddingVertical: 18 },
   greetingRow: { flexDirection: 'row', alignItems: 'center', gap: 7 },
   greetingDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: forest.accent },
   greeting: { fontSize: 12, fontWeight: '500', color: forest.accent, flexShrink: 1 },
@@ -407,7 +440,7 @@ const useStyles = makeStyles((colors) => ({
   metricGridStack: { flexDirection: 'column' },
   metricPair: { flex: 1, flexDirection: 'row', gap: 12, minWidth: 0 },
   metric: {
-    ...cardShadow, flex: 1, minWidth: 0, padding: 20, minHeight: 170, borderWidth: 1, borderColor: colors.border,
+    ...cardShadow, flex: 1, minWidth: 0, padding: 18, minHeight: 150, borderWidth: 1, borderColor: colors.border,
     borderRadius: radiusLg, backgroundColor: colors.surface,
   },
   metricFeatured: { backgroundColor: forest.accent, borderColor: forest.accent },
@@ -440,6 +473,11 @@ const useStyles = makeStyles((colors) => ({
   panelHeading: { flexDirection: 'row', alignItems: 'center', gap: 9, flexShrink: 1 },
   panelTitle: { fontSize: 16, fontWeight: '600', color: colors.text, flexShrink: 1 },
   panelAction: { minHeight: 44 },
+  trend: { paddingHorizontal: 20, paddingBottom: 16, gap: 8 },
+  trendHead: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 12, rowGap: 2 },
+  trendTotal: { fontSize: 26, lineHeight: 33, fontWeight: '700', letterSpacing: -0.8, color: colors.text, fontVariant: ['tabular-nums'] },
+  trendChange: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  trendNote: { fontSize: 13, color: colors.muted },
   panelRow: { paddingVertical: 12, paddingHorizontal: 17 },
   line: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   mark: {

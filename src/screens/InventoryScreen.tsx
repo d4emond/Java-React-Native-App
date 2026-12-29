@@ -21,6 +21,7 @@ import {
   ListGroup,
   ListItem,
   LoadingState,
+  Meter,
   ScreenHeader,
   SearchBar,
   SectionTitle,
@@ -179,7 +180,10 @@ export function InventoryScreen({ intent, onNavigate }: { intent?: Intent | null
                       {tableLayout ? <View style={styles.stateCell}>{status}</View> : null}
                       <View style={tableLayout ? styles.batchRow : styles.right}>
                         <Text style={[styles.expiry, tableLayout && styles.expiryCell, { color: expiryColor }]}>{shortDate(b.expiry_date)}</Text>
-                        <Text style={[styles.quantity, tableLayout && styles.quantityCell]}>{quantity}</Text>
+                        <View style={[styles.quantityStack, tableLayout && styles.quantityCell]}>
+                          <Text style={styles.quantity}>{quantity}</Text>
+                          <Meter ratio={b.quantity_remaining / Math.max(b.quantity_received, 1)} color={b.batch_state === 'EXPIRED' ? colors.danger : b.batch_state === 'NEAR_EXPIRY' ? colors.warning : colors.borderStrong} />
+                        </View>
                       </View>
                       <View style={styles.chevronCell}><Icon name="chevron-forward" size={16} /></View>
                     </View>
@@ -469,5 +473,6 @@ const useStyles = makeStyles((colors) => ({
   batchRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   right: { alignItems: 'flex-end', gap: 2 },
   expiry: { fontSize: 14, fontWeight: '600', fontVariant: ['tabular-nums'] },
+  quantityStack: { alignItems: 'flex-end', gap: 5 },
   quantity: { color: colors.muted, fontSize: 13, fontVariant: ['tabular-nums'] },
 }));

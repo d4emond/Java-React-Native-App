@@ -50,6 +50,23 @@ export function shortDate(value: string | null) {
   return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
+/** Chart axis: "Dec 28" / "12/28"; months ("YYYY-MM") as "Dec" / "12-р сар". */
+export function axisDate(value: string) {
+  const month = value.length === 7;
+  const date = parseSqliteDate(month ? `${value}-01` : value);
+  if (!date) return value;
+  if (getLanguage() === 'mn') return month ? `${date.getMonth() + 1}-р сар` : `${date.getMonth() + 1}/${date.getDate()}`;
+  return date.toLocaleDateString('en-US', month ? { month: 'short' } : { month: 'short', day: 'numeric' });
+}
+
+/** Month heading for "YYYY-MM": "December 2026" / "2026 оны 12-р сар". */
+export function monthLabel(value: string) {
+  const date = parseSqliteDate(`${value}-01`);
+  if (!date) return value;
+  if (getLanguage() === 'mn') return `${date.getFullYear()} оны ${date.getMonth() + 1}-р сар`;
+  return date.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+}
+
 export function dateTime(value: string | null) {
   if (!value) return '—';
   const date = parseSqliteDate(value);

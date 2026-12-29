@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 
+import { reportChart, type ReportChart } from '../../charts';
+import { ColumnChart, RankChart } from '../../components/charts';
 import { Text } from '../../components/Text';
 import { DataTable } from '../../components/DataTable';
 import { SelectField } from '../../components/SelectField';
 import { Card, Chip, EmptyState, ErrorBanner, LoadingState } from '../../components/ui';
 import { useDbQuery } from '../../db/DataContext';
 import { REPORTS, runReport } from '../../db/reports';
-import { shortDate, todayIso } from '../../format';
+import { axisDate, formatCell, formatNumber, money, monthLabel, shortDate, todayIso } from '../../format';
 import { useI18n, tryT, type TranslationKey } from '../../i18n';
 import { can } from '../../services/permissions';
 import { useUser } from '../../session';
@@ -42,6 +44,8 @@ export function ReportsScreen() {
     return prefix && typeof value === 'string' ? (tryT(`${prefix}.${value}`) ?? value) : value;
   };
 
+  const chart = report && data ? reportChart(report.id, data, range) : null;
+
   return (
     <View>
       {report ? (
@@ -68,11 +72,13 @@ export function ReportsScreen() {
           {error ? <ErrorBanner message={error} /> : null}
           {!data && !error ? <LoadingState /> : null}
           {data?.summary ? <Card style={styles.summaryCard}><Text style={styles.summary}>{data.summary}</Text></Card> : null}
+          {chart ? <Card style={styles.chartCard}><Chart chart={chart} title={columnLabel(chart.value)} /></Card> : null}
           {data ? (
             data.rows.length ? (
               <DataTable
                 columns={data.columns.map(columnLabel)}
                 rows={data.rows.map((row) => row.map((value, c) => cell(data.columns[c], value)))}
+                format={reportCell}
               />
             ) : (
               <EmptyState icon="bar-chart-outline" text={t('reports.empty')} />
@@ -86,8 +92,28 @@ export function ReportsScreen() {
   );
 }
 
+/** Report figures are grouped for reading; an empty cell is a dash, not the SQL word NULL. */
+const reportCell = (value: unknown) => (value === null ? '—' : typeof value === 'number' ? formatNumber(value) : formatCell(value));
+
+function Chart({ chart, title }: { chart: ReportChart; title: string }) {
+  const { t } = useI18n();
+  const styles = useStyles();
+  const format = chart.money ? money : formatNumber;
+  const bucketName = (key: string) => (chart.unit === 'month' ? monthLabel(key) : chart.unit === 'week' ? t('reports.weekOf', { date: axisDate(key) }) : shortDate(key));
+  return (
+    <>
+      <Text accessibilityRole="header" aria-level={2} style={styles.chartTitle}>{title}</Text>
+      {chart.kind === 'time'
+        ? <ColumnChart points={chart.points} title={title} format={format} name={bucketName} tick={axisDate} />
+        : <RankChart points={chart.points} title={title} format={format} name={(key) => key} />}
+    </>
+  );
+}
+
 const useStyles = makeStyles((colors) => ({
   filters: { marginBottom: 14 },
+  chartCard: { marginBottom: 12 },
+  chartTitle: { fontSize: 15, fontWeight: '600', color: colors.text, marginBottom: 6 },
   muted: { fontSize: 13, lineHeight: 18, color: colors.muted },
   range: { marginTop: 12, gap: 8 },
   chips: { gap: 8 },

@@ -369,7 +369,7 @@ export function Badge({ label, tone = 'neutral' }: { label: string; tone?: Badge
   );
 }
 
-export function Chip({ label, active, onPress }: { label: string; active?: boolean; onPress: () => void }) {
+export function Chip({ label, active, onPress, icon }: { label: string; active?: boolean; onPress: () => void; icon?: IconName }) {
   const { colors } = useTheme();
   const styles = useStyles();
   return (
@@ -387,6 +387,7 @@ export function Chip({ label, active, onPress }: { label: string; active?: boole
         focusRing(colors, state),
       ]}
     >
+      {icon ? <Icon name={icon} size={16} color={active ? colors.primary : colors.muted} /> : null}
       <Text style={[styles.chipText, active && styles.chipTextActive]}>{label}</Text>
     </PressableScale>
   );
@@ -635,13 +636,17 @@ export function ListItem({ children, onPress, style, index }: { children: ReactN
  */
 export function StockMeter({ stock, min, state }: { stock: number; min: number; state: 'OK' | 'LOW' | 'OUT' }) {
   const { colors } = useTheme();
-  const styles = useStyles();
-  const full = Math.max(min * 3, 1);
-  const ratio = Math.max(0, Math.min(1, stock / full));
   const color = state === 'OUT' ? colors.danger : state === 'LOW' ? colors.warning : colors.borderStrong;
+  return <Meter ratio={stock / Math.max(min * 3, 1)} color={color} track={state === 'OUT' ? colors.dangerSoft : undefined} />;
+}
+
+/** Thin fill bar next to a figure that says the same thing, so it is hidden from screen readers. */
+export function Meter({ ratio, color, track }: { ratio: number; color: string; track?: string }) {
+  const styles = useStyles();
+  const fill = Math.max(0, Math.min(1, ratio));
   return (
-    <View style={[styles.meter, state === 'OUT' && { backgroundColor: colors.dangerSoft }]} accessibilityElementsHidden importantForAccessibility="no">
-      <View style={{ width: `${Math.max(ratio * 100, state === 'OUT' ? 0 : 6)}%`, height: '100%', borderRadius: 2, backgroundColor: color }} />
+    <View style={[styles.meter, track ? { backgroundColor: track } : null]} accessibilityElementsHidden importantForAccessibility="no">
+      <View style={{ width: `${fill > 0 ? Math.max(fill * 100, 6) : 0}%`, height: '100%', borderRadius: 2, backgroundColor: color }} />
     </View>
   );
 }
@@ -703,6 +708,8 @@ export const useStyles = makeStyles((colors) => ({
     color: colors.text,
     backgroundColor: colors.surface,
     minHeight: 48,
+    // The focus ring is drawn by inputFocused; without this the browser adds its own on top.
+    ...(Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null),
   },
   inputError: { borderColor: colors.danger },
   inputWithTrailing: { paddingRight: 54 },
@@ -734,7 +741,10 @@ export const useStyles = makeStyles((colors) => ({
     borderColor: colors.border,
     backgroundColor: colors.surface,
     minHeight: 34,
+    flexDirection: 'row',
+    alignItems: 'center',
     justifyContent: 'center',
+    gap: 6,
   },
   chipActive: { backgroundColor: colors.primarySoft, borderColor: colors.primary },
   chipText: { fontSize: fontSize.small, color: colors.text },

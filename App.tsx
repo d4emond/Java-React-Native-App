@@ -269,7 +269,7 @@ function NavRail({ active, onSelect }: { active: string; onSelect: (key: string)
       </View>
       {height >= 900 && fontScale <= 1.15 ? (
         <View style={styles.railNote}>
-          <View style={styles.railNoteIcon}><Icon name="shield-checkmark-outline" size={20} color={forest.accent} /></View>
+          <View style={styles.railNoteIcon}><Icon name="cloud-done-outline" size={20} color={forest.accent} /></View>
           <Text style={styles.railNoteTitle}>{t('workspace.deviceTitle')}</Text>
           <Text style={styles.railNoteText}>{t('workspace.deviceHint')}</Text>
         </View>

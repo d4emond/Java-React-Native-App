@@ -110,6 +110,21 @@ describe('schema and seed', () => {
     assert.ok(stats.active_medicines > 20);
   });
 
+  test('dashboard trend covers 14 days and agrees with the sales view', async () => {
+    const { stats, trend } = await getDashboard(db);
+    assert.equal(trend.length, 14);
+    assert.equal(trend[0].date, await inDays(-13));
+    assert.equal(trend[13].date, await inDays(0));
+    assert.equal(trend[13].net, stats.today_net);
+    const { net } = await first<{ net: number }>('SELECT IFNULL(SUM(net_amount), 0) AS net FROM v_sales WHERE sale_date >= ?', trend[0].date);
+    assert.equal(trend.reduce((sum, day) => sum + day.net, 0), net);
+
+    const own = (await getDashboard(db, cashier.user_id)).trend;
+    assert.equal(own.length, 14);
+    const mine = await first<{ net: number }>('SELECT IFNULL(SUM(net_amount), 0) AS net FROM v_sales WHERE sale_date >= ? AND user_id = ?', trend[0].date, cashier.user_id);
+    assert.equal(own.reduce((sum, day) => sum + day.net, 0), mine.net);
+  });
+
   test('every report runs', async () => {
     const range = { from: await inDays(-60), to: await inDays(0) };
     for (const r of REPORTS) {

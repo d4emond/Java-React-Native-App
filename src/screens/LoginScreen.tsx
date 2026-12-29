@@ -76,7 +76,7 @@ export function LoginScreen() {
               {([
                 ['cube-outline', 'login.feature.stock'],
                 ['bag-check-outline', 'login.feature.sales'],
-                ['cloud-offline-outline', 'login.feature.local'],
+                ['cloud-done-outline', 'login.feature.local'],
               ] as const).map(([icon, key]) => (
                 <View key={key} style={styles.heroFeature}>
                   <Icon name={icon} size={16} color={forest.accent} />

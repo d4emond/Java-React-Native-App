@@ -315,6 +315,8 @@ export type DashboardStats = {
   inventory_value: number;
 };
 
+export type SalesDay = { date: string; net: number; orders: number };
+
 export async function getDashboard(db: SQLiteDatabase, userId: number | null = null) {
   const stats = await db.getFirstAsync<DashboardStats>(
     `SELECT
@@ -335,7 +337,18 @@ export async function getDashboard(db: SQLiteDatabase, userId: number | null = n
     "SELECT * FROM v_batch_status WHERE batch_state IN ('EXPIRED', 'NEAR_EXPIRY') ORDER BY expiry_date LIMIT 8"
   );
   const recent = await listOrders(db, { userId });
-  return { stats: stats!, lowStock, expiring, recent: recent.slice(0, 6) };
+  // Two weeks, one row per day (days without a sale included): this week's chart and the week it is compared with.
+  const trend = await db.getAllAsync<SalesDay>(
+    `WITH RECURSIVE days(day) AS (
+       SELECT date('now', 'localtime', '-13 days')
+       UNION ALL SELECT date(day, '+1 day') FROM days WHERE day < date('now', 'localtime')
+     )
+     SELECT days.day AS date, IFNULL(SUM(s.net_amount), 0) AS net, COUNT(s.order_id) AS orders
+     FROM days LEFT JOIN v_sales s ON s.sale_date = days.day AND (?1 IS NULL OR s.user_id = ?1)
+     GROUP BY days.day ORDER BY days.day`,
+    userId
+  );
+  return { stats: stats!, lowStock, expiring, recent: recent.slice(0, 6), trend };
 }
 
 export function integrityIssues(db: SQLiteDatabase) {

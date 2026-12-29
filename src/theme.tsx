@@ -29,6 +29,8 @@ export type Palette = {
   rx: string;
   rxSoft: string;
   neutralSoft: string;
+  /** Bars in charts: one step deeper than `primary` in dark mode so they don't glare. */
+  chart: string;
   disabledBg: string;
   disabledText: string;
   focusRing: string;
@@ -66,6 +68,7 @@ const light: Palette = {
   rx: '#6A3FB5',
   rxSoft: '#F0EAFA',
   neutralSoft: '#EDF0F7',
+  chart: '#4355DB',
   disabledBg: '#E7EAF2',
   disabledText: '#657089',
   focusRing: '#4355DB',
@@ -102,6 +105,7 @@ const dark: Palette = {
   rx: '#BDA4F5',
   rxSoft: '#251C3A',
   neutralSoft: '#202B45',
+  chart: '#7F90F2',
   disabledBg: '#202B45',
   disabledText: '#AAB6D0',
   focusRing: '#CAD2FF',

@@ -10,22 +10,23 @@ const MAX_WIDTH = 260;
 const CHAR_WIDTH = 8.4;
 
 /** Generic, horizontally scrollable result grid with column headers. */
-export function DataTable({ columns, rows, maxRows = 200 }: { columns: string[]; rows: unknown[][]; maxRows?: number }) {
+export function DataTable({ columns, rows, maxRows = 200, format = formatCell }: { columns: string[]; rows: unknown[][]; maxRows?: number; format?: (value: unknown, column: number) => string }) {
   const { t } = useI18n();
   const styles = useStyles();
   const shown = rows.slice(0, maxRows);
+  const numeric = columns.map((_, c) => shown.some((row) => typeof row[c] === 'number'));
   const widths = columns.map((col, c) => {
-    const longest = shown.reduce<number>((max, row) => Math.max(max, formatCell(row[c]).length), col.length);
+    const longest = shown.reduce<number>((max, row) => Math.max(max, format(row[c], c).length), col.length);
     return Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, longest * CHAR_WIDTH + 28));
   });
 
   return (
     <View style={styles.wrap}>
-      <ScrollView horizontal showsHorizontalScrollIndicator>
-        <View>
+      <ScrollView horizontal showsHorizontalScrollIndicator contentContainerStyle={styles.fill}>
+        <View style={styles.fill}>
           <View style={[styles.row, styles.headerRow]}>
             {columns.map((col, c) => (
-              <Text key={c} numberOfLines={1} style={[styles.cell, styles.headerCell, { width: widths[c] }]}>
+              <Text key={c} numberOfLines={1} style={[styles.cell, styles.headerCell, { flexBasis: widths[c] }, numeric[c] && styles.number]}>
                 {col}
               </Text>
             ))}
@@ -38,9 +39,9 @@ export function DataTable({ columns, rows, maxRows = 200 }: { columns: string[];
                   <Text
                     key={c}
                     numberOfLines={1}
-                    style={[styles.cell, { width: widths[c] }, value === null && styles.null, typeof value === 'number' && styles.number]}
+                    style={[styles.cell, { flexBasis: widths[c] }, value === null && styles.null, typeof value === 'number' && styles.number]}
                   >
-                    {formatCell(value)}
+                    {format(value, c)}
                   </Text>
                 );
               })}
@@ -55,11 +56,12 @@ export function DataTable({ columns, rows, maxRows = 200 }: { columns: string[];
 }
 
 const useStyles = makeStyles((colors) => ({
-  wrap: { borderWidth: 1, borderColor: colors.border, borderRadius: 8, overflow: 'hidden', backgroundColor: colors.surface },
+  wrap: { borderWidth: 1, borderColor: colors.border, borderRadius: 16, overflow: 'hidden', backgroundColor: colors.surface },
+  fill: { flexGrow: 1 },
   row: { flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: colors.border },
   headerRow: { backgroundColor: colors.surfaceAlt },
   zebra: { backgroundColor: colors.bg },
-  cell: { paddingHorizontal: 10, paddingVertical: 8, fontSize: 13, fontFamily: monoFont, color: colors.text },
+  cell: { flexGrow: 1, flexShrink: 0, paddingHorizontal: 14, paddingVertical: 10, fontSize: 13, fontFamily: monoFont, color: colors.text },
   headerCell: { fontWeight: '700', color: colors.muted },
   null: { color: colors.muted, fontStyle: 'italic' },
   number: { textAlign: 'right' },

@@ -2,6 +2,7 @@ import { useSQLiteContext } from '../db/remoteDb';
 import { useRef, useState } from 'react';
 import { Animated, FlatList, Platform, ScrollView, useWindowDimensions, View } from 'react-native';
 
+import { cashSuggestions, parseAmount } from '../cash';
 import { Text } from '../components/Text';
 import { useToast } from '../components/feedback';
 import { FormModal } from '../components/FormModal';
@@ -10,9 +11,9 @@ import { animateNextLayout, Enter, usePop, usePresence } from '../components/mot
 import { useSubmit } from '../components/hooks';
 import { SelectField } from '../components/SelectField';
 import { Sheet } from '../components/Sheet';
-import { Badge, Button, Card, Chip, EmptyState, ErrorBanner, Field, focusRing, Icon, KeyValue, LoadingState, PressableScale, ScreenHeader, SearchBar, Segmented, screen, type PressState } from '../components/ui';
+import { Badge, Button, Card, Chip, EmptyState, ErrorBanner, Field, focusRing, Icon, KeyValue, LoadingState, PressableScale, ScreenHeader, SearchBar, Segmented, screen, type IconName, type PressState } from '../components/ui';
 import { useDbQuery } from '../db/DataContext';
-import { getOrderDetail, listCustomers, listMedicines, type Medicine } from '../db/repository';
+import { getOrderDetail, listCategories, listCustomers, listMedicines, type Medicine } from '../db/repository';
 import { dateTime, medicineLabel, money, todayIso } from '../format';
 import { useI18n } from '../i18n';
 import { can, CASHIER_MAX_DISCOUNT_PERCENT } from '../services/permissions';
@@ -20,6 +21,8 @@ import { checkout, PAYMENT_METHODS, recordPrescription, type CheckoutResult, typ
 import { getSettings } from '../services/settings';
 import { useUser } from '../session';
 import { cardShadow, makeStyles, radius, radiusLg, useTheme } from '../theme';
+
+const PAYMENT_ICON: Record<PaymentMethod, IconName> = { CASH: 'cash-outline', CARD: 'card-outline', QPAY: 'qr-code-outline', OTHER: 'wallet-outline' };
 
 type Line = { medicine: Medicine; quantity: number; prescription_id: number | null; prescription_label: string | null };
 
@@ -34,7 +37,9 @@ export function SellScreen() {
   const user = useUser();
   const toast = useToast();
   const [search, setSearch] = useState('');
-  const { data: medicines, error: catalogError } = useDbQuery((db) => listMedicines(db, { search }), [search]);
+  const [categoryId, setCategoryId] = useState<number | null>(null);
+  const { data: medicines, error: catalogError } = useDbQuery((db) => listMedicines(db, { search, categoryId }), [search, categoryId]);
+  const { data: categories } = useDbQuery((db) => listCategories(db));
   const { data: customers } = useDbQuery((db) => listCustomers(db));
 
   const [pane, setPane] = useState<'catalog' | 'cart'>('catalog');
@@ -44,7 +49,9 @@ export function SellScreen() {
   const [payment, setPayment] = useState<PaymentMethod>('CASH');
   const [confirming, setConfirming] = useState(false);
   const [rxFor, setRxFor] = useState<Medicine | null>(null);
-  const [receipt, setReceipt] = useState<CheckoutResult | null>(null);
+  const [cash, setCash] = useState('');
+  // Cash handed over is only for the counter: it is shown on the receipt, not stored with the order.
+  const [receipt, setReceipt] = useState<(CheckoutResult & { cash: number | null }) | null>(null);
   const { errors, error, saving, submit, reset } = useSubmit();
   const checkoutPending = useRef(false);
 
@@ -52,6 +59,10 @@ export function SellScreen() {
   const discountValue = Number(discount.replace(/[\s,₮]/g, ''));
   const displayDiscount = Number.isInteger(discountValue) && discountValue > 0 ? discountValue : 0;
   const total = Math.max(subtotal - displayDiscount, 0);
+  const cashReceived = payment === 'CASH' ? parseAmount(cash) : null;
+  const cashError = cashReceived === null ? undefined
+    : Number.isNaN(cashReceived) ? t('validate.wholeNumber', { label: t('sell.cashReceived') })
+      : cashReceived < total ? t('sell.cashShort', { amount: money(total - cashReceived) }) : undefined;
 
   const add = (m: Medicine) => {
     const existing = cart.find((l) => l.medicine.medicine_id === m.medicine_id);
@@ -86,11 +97,12 @@ export function SellScreen() {
 
   const openCheckout = () => {
     reset();
+    setCash('');
     setConfirming(true);
   };
 
   const confirm = async () => {
-    if (checkoutPending.current) return;
+    if (checkoutPending.current || cashError) return;
     checkoutPending.current = true;
     try {
       const result = await submit(() =>
@@ -108,7 +120,7 @@ export function SellScreen() {
         setCustomerId(null);
         setPayment('CASH');
         setPane('catalog');
-        setReceipt(result);
+        setReceipt({ ...result, cash: cashReceived });
         toast(t('sell.saleCompleted'));
       }
     } finally {
@@ -129,6 +141,14 @@ export function SellScreen() {
           </View>
         ) : null}
         <SearchBar value={search} onChangeText={setSearch} placeholder={t('sell.search')} />
+        {categories?.length ? (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.categories} contentContainerStyle={styles.categoryChips} keyboardShouldPersistTaps="handled">
+            <Chip label={t('common.all')} active={categoryId === null} onPress={() => setCategoryId(null)} />
+            {categories.map((c) => (
+              <Chip key={c.category_id} label={c.category_name} active={categoryId === c.category_id} onPress={() => setCategoryId(c.category_id)} />
+            ))}
+          </ScrollView>
+        ) : null}
         {catalogError ? <ErrorBanner message={catalogError} /> : null}
       </View>
       <FlatList
@@ -244,9 +264,27 @@ export function SellScreen() {
         <Text style={styles.label}>{t('field.paymentMethod')}</Text>
         <View style={styles.chips}>
           {PAYMENT_METHODS.map((p) => (
-            <Chip key={p} label={t(`payment.${p}`)} active={payment === p} onPress={() => setPayment(p)} />
+            <Chip key={p} icon={PAYMENT_ICON[p]} label={t(`payment.${p}`)} active={payment === p} onPress={() => setPayment(p)} />
           ))}
         </View>
+        {payment === 'CASH' ? (
+          <View style={styles.cash}>
+            <Field
+              label={t('sell.cashReceived')}
+              value={cash}
+              onChangeText={setCash}
+              keyboardType="number-pad"
+              placeholder={String(total)}
+              error={cashError}
+              hint={t('sell.cashHint')}
+            />
+            <View style={styles.chips}>
+              {cashSuggestions(total).map((amount) => (
+                <Chip key={amount} label={amount === total ? t('sell.cashExact') : money(amount)} active={cashReceived === amount} onPress={() => setCash(String(amount))} />
+              ))}
+            </View>
+          </View>
+        ) : null}
         <Card style={{ marginTop: 12 }}>
           {cart.map((l) => (
             <KeyValue key={l.medicine.medicine_id} label={`${medicineLabel(l.medicine)} × ${l.quantity}`} value={money(l.quantity * l.medicine.selling_price)} />
@@ -254,6 +292,7 @@ export function SellScreen() {
           <KeyValue label={t('common.subtotal')} value={money(subtotal)} />
           {displayDiscount ? <KeyValue label={t('field.discount')} value={`−${money(displayDiscount)}`} /> : null}
           <KeyValue label={t('common.total')} value={money(total)} strong />
+          {cashReceived !== null && !cashError ? <KeyValue label={t('sell.change')} value={money(cashReceived - total)} strong /> : null}
         </Card>
       </FormModal>
 
@@ -384,7 +423,7 @@ function PrescriptionForm({
   );
 }
 
-function Receipt({ result, onClose }: { result: CheckoutResult | null; onClose: () => void }) {
+function Receipt({ result, onClose }: { result: (CheckoutResult & { cash: number | null }) | null; onClose: () => void }) {
   const { t } = useI18n();
   const styles = useStyles();
   const { data, error } = useDbQuery(
@@ -413,6 +452,12 @@ function Receipt({ result, onClose }: { result: CheckoutResult | null; onClose: 
           <KeyValue label={t('common.subtotal')} value={money(detail.order.subtotal)} />
           {detail.order.discount_amount ? <KeyValue label={t('field.discount')} value={`−${money(detail.order.discount_amount)}`} /> : null}
           <KeyValue label={t('receipt.paid', { method: t(`payment.${detail.order.payment_method as PaymentMethod}`) })} value={money(detail.order.total_amount)} strong />
+          {result && result.cash !== null ? (
+            <>
+              <KeyValue label={t('sell.cashReceived')} value={money(result.cash)} />
+              <KeyValue label={t('sell.change')} value={money(result.cash - detail.order.total_amount)} strong />
+            </>
+          ) : null}
           <Text style={styles.receiptFooter}>{data?.settings.receipt_footer}</Text>
         </Card>
       ) : null}
@@ -430,6 +475,9 @@ const useStyles = makeStyles((colors) => ({
   catalogHead: { paddingHorizontal: 18, paddingTop: 18, borderBottomWidth: 1, borderBottomColor: colors.border },
   panelHeading: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 14 },
   panelTitle: { flex: 1, fontSize: 17, fontWeight: '600', color: colors.text },
+  categories: { marginHorizontal: -18, marginBottom: 14, flexGrow: 0 },
+  categoryChips: { paddingHorizontal: 18, gap: 8 },
+  cash: { marginTop: 14 },
   results: { paddingHorizontal: 12, paddingBottom: 8 },
   result: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14, minHeight: 76 },
   productInfo: { flex: 1, minWidth: 0, gap: 3 },
