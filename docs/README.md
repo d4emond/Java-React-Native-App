@@ -1,7 +1,7 @@
 # PharmaCare — Design Documentation
 
-Planning and design documents for **PharmaCare**, an offline pharmacy management app for Android, iOS and web.
-The app uses Expo and SQLite. Mermaid diagrams render directly on GitHub.
+Planning and design documents for **PharmaCare**, a pharmacy management app for Android, iOS and web.
+The app uses Expo and one shared SQLite-compatible (Turso) database. Mermaid diagrams render directly on GitHub.
 
 | # | Document | What's inside |
 | --- | --- | --- |
@@ -9,11 +9,12 @@ The app uses Expo and SQLite. Mermaid diagrams render directly on GitHub.
 | 2 | [ERD & database design](02-erd-and-database.md) | Conceptual + logical ERD, relationships and cardinality, design decisions, normalisation (3NF), constraints, indexes, worked examples, how to draw the ERD |
 | 3 | [Data dictionary](03-data-dictionary.md) | Every table and column: type, null, default, constraint, meaning |
 | — | [`erd/pharmacare-erd.png`](erd/pharmacare-erd.png) · [`.svg`](erd/pharmacare-erd.svg) · [`.dbml`](erd/pharmacare.dbml) | The ERD as an image for your report, and as DBML to paste into **dbdiagram.io** |
-| 4 | [System diagrams](04-system-diagrams.md) | Use case, context diagram (DFD 0), DFD level 1, activity diagrams, checkout sequence diagram, order & batch state diagrams, architecture |
+| 4 | [System diagrams](04-system-diagrams.md) | Use case, [context diagram](diagrams/context-diagram.svg), [processing diagram](diagrams/processing-diagram.svg) (DFD level 1), activity diagrams, checkout sequence diagram, order & batch state diagrams, architecture |
 | 5 | [UI / UX](05-ui-ux.md) | Navigation map, screen specs with wireframes, design system |
 | 6 | [Business rules](06-business-rules.md) | 22 rules (and where each is enforced), field validation, permission matrix, security |
 | 7 | [Reports](07-reports.md) | Exact definitions for dashboard figures and 12 reports, integrity checks |
 | 8 | [Testing & plan](08-testing-and-plan.md) | Acceptance tests, manual test script, implementation status, roadmap, checklist |
+| 9 | [Screen design: input and output](09-screen-io-design.md) | Each screen with its input fields, validation rules and output |
 
 ## What changed from the first draft
 

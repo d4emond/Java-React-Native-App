@@ -1,6 +1,7 @@
 # 4. System Diagrams
 
-All diagrams are Mermaid, so GitHub renders them. Paste any of them into mermaid.live to export a PNG/SVG for your report.
+The context and processing diagrams are images, ready to place in a report (SVG and PNG in [`diagrams/`](diagrams)). The others are
+Mermaid, so GitHub renders them; paste one into mermaid.live to export it.
 
 ## 4.1 Use case diagram
 
@@ -45,65 +46,25 @@ it adds.
 
 ## 4.2 Context diagram (DFD level 0)
 
-```mermaid
-flowchart LR
-    Staff["Pharmacy staff<br/>(Admin / Pharmacist / Cashier)"]
-    Cust["Customer"]
-    Sup["Supplier"]
-    Sys(("0<br/>PharmaCare<br/>system"))
+![Context diagram: PharmaCare and its six external entities](diagrams/context-diagram.svg)
 
-    Staff -- "login, medicine data, sales, adjustments" --> Sys
-    Sys -- "dashboard, alerts, reports" --> Staff
-    Cust -- "requested items, prescription, payment" --> Sys
-    Sys -- "receipt" --> Cust
-    Sup -- "delivery note: batch, qty, cost, expiry" --> Sys
-```
+[SVG](diagrams/context-diagram.svg) · [PNG](diagrams/context-diagram.png)
 
-## 4.3 Data flow diagram (DFD level 1)
+## 4.3 Processing diagram (DFD level 1)
 
-```mermaid
-flowchart TB
-    Staff["Staff"]
-    Cust["Customer"]
-    Sup["Supplier"]
+![Processing diagram: seven processes with their inputs, outputs and data stores](diagrams/processing-diagram.svg)
 
-    P1(("1.0<br/>Authenticate"))
-    P2(("2.0<br/>Manage<br/>catalogue"))
-    P3(("3.0<br/>Receive &<br/>adjust stock"))
-    P4(("4.0<br/>Process<br/>sale"))
-    P5(("5.0<br/>Refund"))
-    P6(("6.0<br/>Report"))
+[SVG](diagrams/processing-diagram.svg) · [PNG](diagrams/processing-diagram.png)
 
-    D1[("D1 users")]
-    D2[("D2 medicines / categories")]
-    D3[("D3 medicine_batches")]
-    D4[("D4 stock_movements")]
-    D5[("D5 orders / order_items")]
-    D6[("D6 customers / prescriptions")]
-    D7[("D7 suppliers")]
+### Process 4.0 in detail
 
-    Staff -- credentials --> P1
-    P1 <--> D1
-    Staff -- "medicine details" --> P2
-    P2 <--> D2
-    Sup -- "delivery details" --> P3
-    P3 --> D3
-    P3 --> D4
-    P3 <--> D7
-    Cust -- "items, Rx, payment" --> P4
-    P4 <--> D2
-    P4 <--> D3
-    P4 --> D4
-    P4 --> D5
-    P4 <--> D6
-    P4 -- receipt --> Cust
-    Cust -- "returned items" --> P5
-    P5 <--> D5
-    P5 --> D3
-    P5 --> D4
-    D2 & D3 & D4 & D5 --> P6
-    P6 -- "reports, alerts" --> Staff
-```
+The most important process, followed from input to output.
+
+![Sale processing across staff, app, server and database](diagrams/sale-processing.svg)
+
+[SVG](diagrams/sale-processing.svg) · [PNG](diagrams/sale-processing.png)
+
+What each screen takes in and shows is in [chapter 9](09-screen-io-design.md).
 
 ## 4.4 Activity diagrams
 
@@ -259,17 +220,18 @@ stateDiagram-v2
 
 ```mermaid
 flowchart TB
-    subgraph P["Presentation layer — src/screens, src/components"]
-        S1[Dashboard] --- S2[Medicines] --- S3[Inventory] --- S4[Sell / Orders] --- S5[Customers] --- S6[Reports] --- S7[Settings]
+    subgraph P["Device: src/screens, src/components"]
+        S1[Overview] --- S2[Medicines] --- S3[Inventory] --- S4[Sell / Orders] --- S5[Customers] --- S6[Reports] --- S7[Settings]
     end
-    subgraph B["Business logic — src/services"]
-        B1[Auth & permissions] --- B2[Checkout / FEFO] --- B3[Stock receiving & adjustments] --- B4[Refunds] --- B5[Reports]
+    API["POST /api/rpc<br/>checks the session token and role"]
+    subgraph B["Server: src/services"]
+        B1[Accounts & permissions] --- B2[Checkout / FEFO] --- B3[Stock receiving & adjustments] --- B4[Refunds]
     end
-    subgraph D["Data access — src/db"]
-        D1[Schema, triggers, views] --- D2[Read queries & reports<br/>parameterised SQL] --- D3[Transactions] --- D4[Seed data]
+    subgraph D["Server: src/db"]
+        D1[Schema, triggers, views] --- D2[Read queries & reports<br/>parameterised SQL] --- D3[Transactions]
     end
-    DB[("SQLite file<br/>pharmacare.db<br/>app private storage")]
-    P --> B --> D --> DB
+    DB[("Turso (libSQL) database<br/>shared by every device")]
+    P -- HTTPS --> API --> B --> D --> DB
 ```
 
 | Layer | Responsibility | Must not |
@@ -277,7 +239,7 @@ flowchart TB
 | Presentation | Forms, lists, navigation, showing errors | Write SQL or decide business rules |
 | Business logic | Permissions, FEFO, totals, Rx check, state transitions | Know about UI components |
 | Data access | SQL, transactions, migrations | Contain UI text |
-| SQLite | Constraints as the last line of defence | — |
+| Database | Constraints as the last line of defence | — |
 
 ### Technology choices
 

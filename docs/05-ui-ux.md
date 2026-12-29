@@ -32,6 +32,8 @@ The same five tabs appear in a bottom bar on phones and a sidebar on wider scree
 
 ## 5.2 Screen specifications
 
+Every input field, rule and output, with screenshots, is in [chapter 9](09-screen-io-design.md).
+
 ### Login
 - Sign in with a username and password. The password field has a show/hide control.
 - On a fresh database, the form creates the first administrator.
@@ -40,6 +42,7 @@ The same five tabs appear in a bottom bar on phones and a sidebar on wider scree
 
 ### Dashboard
 - The heading shows the date alongside shortcuts to a new sale, medicine search, and stock receipt for staff who can receive stock.
+- **Net sales, last 7 days** is a column chart with the week's total and the change from the week before. Hover or tap a column to read its day.
 - A personal greeting and illustrated welcome panel introduce the workspace; labeled sections separate today's metrics from activity and inventory.
 - Four cards show net sales and order count for the day, sellable units, and stock value at cost.
 - **Needs attention** opens the relevant expired, expiring or low-stock filter. On phones this panel appears above recent sales.
@@ -67,7 +70,8 @@ The same five tabs appear in a bottom bar on phones and a sidebar on wider scree
 ```
 - `+` disabled when no sellable stock; quantity can't exceed sellable stock.
 - Rx item opens the prescription form first (pharmacist only).
-- Checkout sheet: payment method (Cash / Card / QPay / Other) → **Confirm**.
+- Category chips under the search field narrow the list.
+- Checkout sheet: payment method (Cash / Card / QPay / Other) → **Confirm**. For cash, entering the amount received shows the change to give back.
 - Receipt: pharmacy name, order number, date, cashier, lines, total, payment method, footer. **New sale** button.
 
 ### Inventory
@@ -84,7 +88,7 @@ The same five tabs appear in a bottom bar on phones and a sidebar on wider scree
 - Search by name/phone, **+ Add**. Detail: contact info, order count, total spent, order list.
 
 ### Reports
-- Report picker + date range chips (Today, 7, 30, 90 days, 1 year) (see [chapter 7](07-reports.md)). Each report shows a table and a short summary line.
+- Report picker + date range chips (Today, 7, 30, 90 days, 1 year) (see [chapter 7](07-reports.md)). Each report shows a table; sales, profit, best sellers, categories, stock value and customers also have a chart.
 
 ### Settings & More
 - Settings: pharmacy name, expiry warning days, default min stock, auto-lock.
@@ -106,5 +110,5 @@ The same five tabs appear in a bottom bar on phones and a sidebar on wider scree
 | Dates | Written per language (`Oct 28, 2026` / `2026 оны 10-р сарын 28`); form input stays `YYYY-MM-DD`. Helper text: "in 23 days" / "3 days ago" |
 | Language | Mongolian (default) and English, switchable at any time; stored data is never translated |
 | Theme | Light and dark; follows the device until the user chooses, then the choice is remembered |
-| Navigation | Bottom tabs on phones, a scrollable side rail and workspace breadcrumb from 900 px wide; one icon family (Ionicons outline). The extra offline information card appears only when there is sufficient vertical space. |
+| Navigation | Bottom tabs on phones, a scrollable side rail and workspace breadcrumb from 900 px wide; one icon family (Ionicons outline). The shared-workspace information card appears only when there is sufficient vertical space. |
 | Motion | Controls react in 140–320 ms: sheets rise, highlights slide, cards arrive in sequence, buttons lift on hover, and presses get a small spring. The capsule illustration drifts for 3.6 seconds on mount, then stops. Nothing loops except loading skeletons. With *reduce motion* on, only short fades remain. Timings live in `src/components/motion.tsx`. |

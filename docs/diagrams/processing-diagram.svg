@@ -1,0 +1,290 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1464" width="1500" height="1464" role="img" aria-labelledby="t d" font-family="'IBM Plex Sans','Segoe UI',Arial,sans-serif"><title id="t">PharmaCare processing diagram (DFD level 1)</title><desc id="d">The seven processes inside PharmaCare, the data each one takes in and gives back, and the data stores it reads and writes.</desc><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#141D38"/></marker></defs><rect width="1500" height="1464" fill="#FFFFFF"/>
+<text x="40" y="48.0" font-size="26" font-weight="700" fill="#172039" text-anchor="start">Processing diagram (DFD level 1)</text>
+<text x="40" y="76.0" font-size="15" font-weight="400" fill="#5E6A82" text-anchor="start">Each row is one process: input and output on the left, data stores on the right.</text>
+<rect x="40" y="142.0" width="200" height="72" rx="0" fill="#F3F5FA" stroke="#141D38" stroke-width="1.6"/>
+<text x="140" y="184.0" font-size="16" font-weight="600" fill="#172039" text-anchor="middle">All staff</text>
+<polyline points="240,160.0 600,160.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="420" y="151.0" font-size="14" font-weight="400" fill="#172039" text-anchor="middle">username, password</text>
+<polyline points="600,196.0 240,196.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="420" y="215.0" font-size="14" font-weight="400" fill="#172039" text-anchor="middle">session, role</text>
+<rect x="600" y="128.0" width="200" height="100" rx="18" fill="#141D38" stroke="#141D38" stroke-width="1.6"/>
+<text x="700" y="154.0" font-size="14" font-weight="700" fill="#D6F68A" text-anchor="middle">1.0</text>
+<text x="700" y="186.0" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="middle">Sign in</text>
+<polyline points="800,178.0 880,178.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="880,178.0 1070,178.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M812 173.0L802 178.0L812 183.0z" fill="#141D38"/>
+<rect x="929" y="168.0" width="92" height="20" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="975" y="183.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">read / write</text>
+<rect x="1070" y="162.0" width="390" height="32" fill="#EAEDFF"/>
+<polyline points="1460,162.0 1070,162.0 1070,194.0 1460,194.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="1120,162.0 1120,194.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<text x="1095" y="183.0" font-size="14" font-weight="700" fill="#4355DB" text-anchor="middle">D1</text>
+<text x="1134" y="183.0" font-size="15" font-weight="400" fill="#172039" text-anchor="start">users</text>
+<rect x="40" y="284.0" width="200" height="72" rx="0" fill="#F3F5FA" stroke="#141D38" stroke-width="1.6"/>
+<text x="140" y="315.0" font-size="16" font-weight="600" fill="#172039" text-anchor="middle">Administrator,</text>
+<text x="140" y="335.8" font-size="16" font-weight="600" fill="#172039" text-anchor="middle">Pharmacist</text>
+<polyline points="240,302.0 600,302.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="420" y="293.0" font-size="14" font-weight="400" fill="#172039" text-anchor="middle">medicine, category, supplier, customer</text>
+<polyline points="600,338.0 240,338.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="420" y="357.0" font-size="14" font-weight="400" fill="#172039" text-anchor="middle">saved record or field errors</text>
+<rect x="600" y="270.0" width="200" height="100" rx="18" fill="#141D38" stroke="#141D38" stroke-width="1.6"/>
+<text x="700" y="296.0" font-size="14" font-weight="700" fill="#D6F68A" text-anchor="middle">2.0</text>
+<text x="700" y="321.0" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="middle">Manage</text>
+<text x="700" y="343.8" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="middle">catalogue</text>
+<polyline points="880,278.0 880,362.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="800,320.0 880,320.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="880,278.0 1070,278.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M892 273.0L882 278.0L892 283.0z" fill="#141D38"/>
+<rect x="929" y="268.0" width="92" height="20" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="975" y="283.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">read / write</text>
+<rect x="1070" y="262.0" width="390" height="32" fill="#EAEDFF"/>
+<polyline points="1460,262.0 1070,262.0 1070,294.0 1460,294.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="1120,262.0 1120,294.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<text x="1095" y="283.0" font-size="14" font-weight="700" fill="#4355DB" text-anchor="middle">D2</text>
+<text x="1134" y="283.0" font-size="15" font-weight="400" fill="#172039" text-anchor="start">medicines, categories</text>
+<polyline points="880,320.0 1070,320.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M892 315.0L882 320.0L892 325.0z" fill="#141D38"/>
+<rect x="929" y="310.0" width="92" height="20" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="975" y="325.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">read / write</text>
+<rect x="1070" y="304.0" width="390" height="32" fill="#EAEDFF"/>
+<polyline points="1460,304.0 1070,304.0 1070,336.0 1460,336.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="1120,304.0 1120,336.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<text x="1095" y="325.0" font-size="14" font-weight="700" fill="#4355DB" text-anchor="middle">D3</text>
+<text x="1134" y="325.0" font-size="15" font-weight="400" fill="#172039" text-anchor="start">suppliers</text>
+<polyline points="880,362.0 1070,362.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M892 357.0L882 362.0L892 367.0z" fill="#141D38"/>
+<rect x="929" y="352.0" width="92" height="20" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="975" y="367.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">read / write</text>
+<rect x="1070" y="346.0" width="390" height="32" fill="#EAEDFF"/>
+<polyline points="1460,346.0 1070,346.0 1070,378.0 1460,378.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="1120,346.0 1120,378.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<text x="1095" y="367.0" font-size="14" font-weight="700" fill="#4355DB" text-anchor="middle">D7</text>
+<text x="1134" y="367.0" font-size="15" font-weight="400" fill="#172039" text-anchor="start">customers, prescriptions</text>
+<rect x="40" y="457.0" width="200" height="72" rx="0" fill="#F3F5FA" stroke="#141D38" stroke-width="1.6"/>
+<text x="140" y="499.0" font-size="16" font-weight="600" fill="#172039" text-anchor="middle">Pharmacist</text>
+<polyline points="240,475.0 600,475.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="420" y="466.0" font-size="14" font-weight="400" fill="#172039" text-anchor="middle">batch, quantity, cost, expiry, reason</text>
+<polyline points="600,511.0 240,511.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="420" y="530.0" font-size="14" font-weight="400" fill="#172039" text-anchor="middle">batch status, movement history</text>
+<rect x="600" y="443.0" width="200" height="100" rx="18" fill="#141D38" stroke="#141D38" stroke-width="1.6"/>
+<text x="700" y="469.0" font-size="14" font-weight="700" fill="#D6F68A" text-anchor="middle">3.0</text>
+<text x="700" y="494.0" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="middle">Receive and</text>
+<text x="700" y="516.8" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="middle">adjust stock</text>
+<polyline points="880,430.0 880,556.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="800,493.0 880,493.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="1070,430.0 880,430.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<path d="M892 425.0L882 430.0L892 435.0z" fill="#141D38"/>
+<rect x="929" y="420.0" width="92" height="20" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="975" y="435.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">read</text>
+<rect x="1070" y="414.0" width="390" height="32" fill="#EAEDFF"/>
+<polyline points="1460,414.0 1070,414.0 1070,446.0 1460,446.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="1120,414.0 1120,446.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<text x="1095" y="435.0" font-size="14" font-weight="700" fill="#4355DB" text-anchor="middle">D2</text>
+<text x="1134" y="435.0" font-size="15" font-weight="400" fill="#172039" text-anchor="start">medicines, categories</text>
+<polyline points="1070,472.0 880,472.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<path d="M892 467.0L882 472.0L892 477.0z" fill="#141D38"/>
+<rect x="929" y="462.0" width="92" height="20" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="975" y="477.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">read</text>
+<rect x="1070" y="456.0" width="390" height="32" fill="#EAEDFF"/>
+<polyline points="1460,456.0 1070,456.0 1070,488.0 1460,488.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="1120,456.0 1120,488.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<text x="1095" y="477.0" font-size="14" font-weight="700" fill="#4355DB" text-anchor="middle">D3</text>
+<text x="1134" y="477.0" font-size="15" font-weight="400" fill="#172039" text-anchor="start">suppliers</text>
+<polyline points="880,514.0 1070,514.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M892 509.0L882 514.0L892 519.0z" fill="#141D38"/>
+<rect x="929" y="504.0" width="92" height="20" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="975" y="519.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">read / write</text>
+<rect x="1070" y="498.0" width="390" height="32" fill="#EAEDFF"/>
+<polyline points="1460,498.0 1070,498.0 1070,530.0 1460,530.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="1120,498.0 1120,530.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<text x="1095" y="519.0" font-size="14" font-weight="700" fill="#4355DB" text-anchor="middle">D4</text>
+<text x="1134" y="519.0" font-size="15" font-weight="400" fill="#172039" text-anchor="start">medicine_batches</text>
+<polyline points="880,556.0 1070,556.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M892 551.0L882 556.0L892 561.0z" fill="#141D38"/>
+<rect x="929" y="546.0" width="92" height="20" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="975" y="561.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">read / write</text>
+<rect x="1070" y="540.0" width="390" height="32" fill="#EAEDFF"/>
+<polyline points="1460,540.0 1070,540.0 1070,572.0 1460,572.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="1120,540.0 1120,572.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<text x="1095" y="561.0" font-size="14" font-weight="700" fill="#4355DB" text-anchor="middle">D5</text>
+<text x="1134" y="561.0" font-size="15" font-weight="400" fill="#172039" text-anchor="start">stock_movements</text>
+<rect x="40" y="672.0" width="200" height="72" rx="0" fill="#F3F5FA" stroke="#141D38" stroke-width="1.6"/>
+<text x="140" y="703.0" font-size="16" font-weight="600" fill="#172039" text-anchor="middle">Cashier,</text>
+<text x="140" y="723.8" font-size="16" font-weight="600" fill="#172039" text-anchor="middle">Pharmacist</text>
+<polyline points="240,690.0 600,690.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="420" y="681.0" font-size="14" font-weight="400" fill="#172039" text-anchor="middle">cart, prescription, discount, payment</text>
+<polyline points="600,726.0 240,726.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="420" y="745.0" font-size="14" font-weight="400" fill="#172039" text-anchor="middle">receipt, change, stock error</text>
+<rect x="600" y="658.0" width="200" height="100" rx="18" fill="#141D38" stroke="#141D38" stroke-width="1.6"/>
+<text x="700" y="684.0" font-size="14" font-weight="700" fill="#D6F68A" text-anchor="middle">4.0</text>
+<text x="700" y="709.0" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="middle">Process</text>
+<text x="700" y="731.8" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="middle">sale</text>
+<polyline points="880,624.0 880,792.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="800,708.0 880,708.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="1070,624.0 880,624.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<path d="M892 619.0L882 624.0L892 629.0z" fill="#141D38"/>
+<rect x="929" y="614.0" width="92" height="20" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="975" y="629.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">read</text>
+<rect x="1070" y="608.0" width="390" height="32" fill="#EAEDFF"/>
+<polyline points="1460,608.0 1070,608.0 1070,640.0 1460,640.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="1120,608.0 1120,640.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<text x="1095" y="629.0" font-size="14" font-weight="700" fill="#4355DB" text-anchor="middle">D2</text>
+<text x="1134" y="629.0" font-size="15" font-weight="400" fill="#172039" text-anchor="start">medicines, categories</text>
+<polyline points="1070,666.0 880,666.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<path d="M892 661.0L882 666.0L892 671.0z" fill="#141D38"/>
+<rect x="929" y="656.0" width="92" height="20" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="975" y="671.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">read</text>
+<rect x="1070" y="650.0" width="390" height="32" fill="#EAEDFF"/>
+<polyline points="1460,650.0 1070,650.0 1070,682.0 1460,682.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="1120,650.0 1120,682.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<text x="1095" y="671.0" font-size="14" font-weight="700" fill="#4355DB" text-anchor="middle">D4</text>
+<text x="1134" y="671.0" font-size="15" font-weight="400" fill="#172039" text-anchor="start">medicine_batches</text>
+<polyline points="880,708.0 1070,708.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="929" y="698.0" width="92" height="20" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="975" y="713.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">write</text>
+<rect x="1070" y="692.0" width="390" height="32" fill="#EAEDFF"/>
+<polyline points="1460,692.0 1070,692.0 1070,724.0 1460,724.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="1120,692.0 1120,724.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<text x="1095" y="713.0" font-size="14" font-weight="700" fill="#4355DB" text-anchor="middle">D5</text>
+<text x="1134" y="713.0" font-size="15" font-weight="400" fill="#172039" text-anchor="start">stock_movements</text>
+<polyline points="880,750.0 1070,750.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M892 745.0L882 750.0L892 755.0z" fill="#141D38"/>
+<rect x="929" y="740.0" width="92" height="20" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="975" y="755.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">read / write</text>
+<rect x="1070" y="734.0" width="390" height="32" fill="#EAEDFF"/>
+<polyline points="1460,734.0 1070,734.0 1070,766.0 1460,766.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="1120,734.0 1120,766.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<text x="1095" y="755.0" font-size="14" font-weight="700" fill="#4355DB" text-anchor="middle">D6</text>
+<text x="1134" y="755.0" font-size="15" font-weight="400" fill="#172039" text-anchor="start">orders, order_items</text>
+<polyline points="880,792.0 1070,792.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M892 787.0L882 792.0L892 797.0z" fill="#141D38"/>
+<rect x="929" y="782.0" width="92" height="20" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="975" y="797.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">read / write</text>
+<rect x="1070" y="776.0" width="390" height="32" fill="#EAEDFF"/>
+<polyline points="1460,776.0 1070,776.0 1070,808.0 1460,808.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="1120,776.0 1120,808.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<text x="1095" y="797.0" font-size="14" font-weight="700" fill="#4355DB" text-anchor="middle">D7</text>
+<text x="1134" y="797.0" font-size="15" font-weight="400" fill="#172039" text-anchor="start">customers, prescriptions</text>
+<rect x="40" y="856.0" width="200" height="72" rx="0" fill="#F3F5FA" stroke="#141D38" stroke-width="1.6"/>
+<text x="140" y="898.0" font-size="16" font-weight="600" fill="#172039" text-anchor="middle">Pharmacist</text>
+<polyline points="240,874.0 600,874.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="420" y="865.0" font-size="14" font-weight="400" fill="#172039" text-anchor="middle">order, returned quantities, reason</text>
+<polyline points="600,910.0 240,910.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="420" y="929.0" font-size="14" font-weight="400" fill="#172039" text-anchor="middle">refund amount, order status</text>
+<rect x="600" y="842.0" width="200" height="100" rx="18" fill="#141D38" stroke="#141D38" stroke-width="1.6"/>
+<text x="700" y="868.0" font-size="14" font-weight="700" fill="#D6F68A" text-anchor="middle">5.0</text>
+<text x="700" y="893.0" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="middle">Refund</text>
+<text x="700" y="915.8" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="middle">order</text>
+<polyline points="880,871.0 880,913.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="800,892.0 880,892.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="880,871.0 1070,871.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M892 866.0L882 871.0L892 876.0z" fill="#141D38"/>
+<rect x="929" y="861.0" width="92" height="20" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="975" y="876.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">read / write</text>
+<rect x="1070" y="855.0" width="390" height="32" fill="#EAEDFF"/>
+<polyline points="1460,855.0 1070,855.0 1070,887.0 1460,887.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="1120,855.0 1120,887.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<text x="1095" y="876.0" font-size="14" font-weight="700" fill="#4355DB" text-anchor="middle">D6</text>
+<text x="1134" y="876.0" font-size="15" font-weight="400" fill="#172039" text-anchor="start">orders, order_items</text>
+<polyline points="880,913.0 1070,913.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M892 908.0L882 913.0L892 918.0z" fill="#141D38"/>
+<rect x="929" y="903.0" width="92" height="20" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="975" y="918.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">read / write</text>
+<rect x="1070" y="897.0" width="390" height="32" fill="#EAEDFF"/>
+<polyline points="1460,897.0 1070,897.0 1070,929.0 1460,929.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="1120,897.0 1120,929.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<text x="1095" y="918.0" font-size="14" font-weight="700" fill="#4355DB" text-anchor="middle">D5</text>
+<text x="1134" y="918.0" font-size="15" font-weight="400" fill="#172039" text-anchor="start">stock_movements</text>
+<rect x="40" y="1040.0" width="200" height="72" rx="0" fill="#F3F5FA" stroke="#141D38" stroke-width="1.6"/>
+<text x="140" y="1071.0" font-size="16" font-weight="600" fill="#172039" text-anchor="middle">Administrator,</text>
+<text x="140" y="1091.8" font-size="16" font-weight="600" fill="#172039" text-anchor="middle">Pharmacist</text>
+<polyline points="240,1058.0 600,1058.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="420" y="1049.0" font-size="14" font-weight="400" fill="#172039" text-anchor="middle">report, period</text>
+<polyline points="600,1094.0 240,1094.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="420" y="1113.0" font-size="14" font-weight="400" fill="#172039" text-anchor="middle">dashboard, alerts, report table</text>
+<rect x="600" y="1026.0" width="200" height="100" rx="18" fill="#141D38" stroke="#141D38" stroke-width="1.6"/>
+<text x="700" y="1052.0" font-size="14" font-weight="700" fill="#D6F68A" text-anchor="middle">6.0</text>
+<text x="700" y="1077.0" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="middle">Report</text>
+<text x="700" y="1099.8" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="middle">and alert</text>
+<polyline points="880,992.0 880,1160.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="800,1076.0 880,1076.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="1070,992.0 880,992.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<path d="M892 987.0L882 992.0L892 997.0z" fill="#141D38"/>
+<rect x="929" y="982.0" width="92" height="20" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="975" y="997.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">read</text>
+<rect x="1070" y="976.0" width="390" height="32" fill="#EAEDFF"/>
+<polyline points="1460,976.0 1070,976.0 1070,1008.0 1460,1008.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="1120,976.0 1120,1008.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<text x="1095" y="997.0" font-size="14" font-weight="700" fill="#4355DB" text-anchor="middle">D2</text>
+<text x="1134" y="997.0" font-size="15" font-weight="400" fill="#172039" text-anchor="start">medicines, categories</text>
+<polyline points="1070,1034.0 880,1034.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<path d="M892 1029.0L882 1034.0L892 1039.0z" fill="#141D38"/>
+<rect x="929" y="1024.0" width="92" height="20" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="975" y="1039.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">read</text>
+<rect x="1070" y="1018.0" width="390" height="32" fill="#EAEDFF"/>
+<polyline points="1460,1018.0 1070,1018.0 1070,1050.0 1460,1050.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="1120,1018.0 1120,1050.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<text x="1095" y="1039.0" font-size="14" font-weight="700" fill="#4355DB" text-anchor="middle">D4</text>
+<text x="1134" y="1039.0" font-size="15" font-weight="400" fill="#172039" text-anchor="start">medicine_batches</text>
+<polyline points="1070,1076.0 880,1076.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<path d="M892 1071.0L882 1076.0L892 1081.0z" fill="#141D38"/>
+<rect x="929" y="1066.0" width="92" height="20" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="975" y="1081.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">read</text>
+<rect x="1070" y="1060.0" width="390" height="32" fill="#EAEDFF"/>
+<polyline points="1460,1060.0 1070,1060.0 1070,1092.0 1460,1092.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="1120,1060.0 1120,1092.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<text x="1095" y="1081.0" font-size="14" font-weight="700" fill="#4355DB" text-anchor="middle">D5</text>
+<text x="1134" y="1081.0" font-size="15" font-weight="400" fill="#172039" text-anchor="start">stock_movements</text>
+<polyline points="1070,1118.0 880,1118.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<path d="M892 1113.0L882 1118.0L892 1123.0z" fill="#141D38"/>
+<rect x="929" y="1108.0" width="92" height="20" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="975" y="1123.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">read</text>
+<rect x="1070" y="1102.0" width="390" height="32" fill="#EAEDFF"/>
+<polyline points="1460,1102.0 1070,1102.0 1070,1134.0 1460,1134.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="1120,1102.0 1120,1134.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<text x="1095" y="1123.0" font-size="14" font-weight="700" fill="#4355DB" text-anchor="middle">D6</text>
+<text x="1134" y="1123.0" font-size="15" font-weight="400" fill="#172039" text-anchor="start">orders, order_items</text>
+<polyline points="1070,1160.0 880,1160.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<path d="M892 1155.0L882 1160.0L892 1165.0z" fill="#141D38"/>
+<rect x="929" y="1150.0" width="92" height="20" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="975" y="1165.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">read</text>
+<rect x="1070" y="1144.0" width="390" height="32" fill="#EAEDFF"/>
+<polyline points="1460,1144.0 1070,1144.0 1070,1176.0 1460,1176.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="1120,1144.0 1120,1176.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<text x="1095" y="1165.0" font-size="14" font-weight="700" fill="#4355DB" text-anchor="middle">D7</text>
+<text x="1134" y="1165.0" font-size="15" font-weight="400" fill="#172039" text-anchor="start">customers, prescriptions</text>
+<rect x="40" y="1224.0" width="200" height="72" rx="0" fill="#F3F5FA" stroke="#141D38" stroke-width="1.6"/>
+<text x="140" y="1266.0" font-size="16" font-weight="600" fill="#172039" text-anchor="middle">Administrator</text>
+<polyline points="240,1242.0 600,1242.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="420" y="1233.0" font-size="14" font-weight="400" fill="#172039" text-anchor="middle">staff account, setting</text>
+<polyline points="600,1278.0 240,1278.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="420" y="1297.0" font-size="14" font-weight="400" fill="#172039" text-anchor="middle">updated list</text>
+<rect x="600" y="1210.0" width="200" height="100" rx="18" fill="#141D38" stroke="#141D38" stroke-width="1.6"/>
+<text x="700" y="1236.0" font-size="14" font-weight="700" fill="#D6F68A" text-anchor="middle">7.0</text>
+<text x="700" y="1261.0" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="middle">Administer</text>
+<text x="700" y="1283.8" font-size="19" font-weight="600" fill="#FFFFFF" text-anchor="middle">system</text>
+<polyline points="880,1239.0 880,1281.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="800,1260.0 880,1260.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="880,1239.0 1070,1239.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M892 1234.0L882 1239.0L892 1244.0z" fill="#141D38"/>
+<rect x="929" y="1229.0" width="92" height="20" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="975" y="1244.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">read / write</text>
+<rect x="1070" y="1223.0" width="390" height="32" fill="#EAEDFF"/>
+<polyline points="1460,1223.0 1070,1223.0 1070,1255.0 1460,1255.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="1120,1223.0 1120,1255.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<text x="1095" y="1244.0" font-size="14" font-weight="700" fill="#4355DB" text-anchor="middle">D1</text>
+<text x="1134" y="1244.0" font-size="15" font-weight="400" fill="#172039" text-anchor="start">users</text>
+<polyline points="880,1281.0 1070,1281.0" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M892 1276.0L882 1281.0L892 1286.0z" fill="#141D38"/>
+<rect x="929" y="1271.0" width="92" height="20" rx="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="975" y="1286.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">read / write</text>
+<rect x="1070" y="1265.0" width="390" height="32" fill="#EAEDFF"/>
+<polyline points="1460,1265.0 1070,1265.0 1070,1297.0 1460,1297.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<polyline points="1120,1265.0 1120,1297.0" fill="none" stroke="#141D38" stroke-width="1.6"/>
+<text x="1095" y="1286.0" font-size="14" font-weight="700" fill="#4355DB" text-anchor="middle">D8</text>
+<text x="1134" y="1286.0" font-size="15" font-weight="400" fill="#172039" text-anchor="start">app_settings</text>
+<polyline points="40,1340 1460,1340" fill="none" stroke="#DFE4EF" stroke-width="1.6"/>
+<text x="40" y="1368.0" font-size="14" font-weight="400" fill="#5E6A82" text-anchor="start">Processes 2.0 to 7.0 first check the session and role from 1.0. A store that appears in several rows is the same table, repeated to avoid crossing lines.</text>
+<text x="40" y="1389.7" font-size="14" font-weight="400" fill="#5E6A82" text-anchor="start">Writing to D5 updates the remaining quantity in D4 through a database trigger. Customers and suppliers take part through the staff member shown.</text>
+<text x="40" y="1411.4" font-size="14" font-weight="400" fill="#5E6A82" text-anchor="start">An administrator can do everything a pharmacist can, and a pharmacist everything a cashier can. Cashiers also add customers and see their own sales.</text>
+</svg>

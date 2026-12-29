@@ -1,9 +1,11 @@
 # PharmaCare
 
-PharmaCare is an offline pharmacy workspace for tracking medicine batches and recording sales. It runs on
-Android, iOS and the web with Expo and SQLite. Each device or browser profile keeps its own database.
+PharmaCare is a pharmacy workspace for tracking medicine batches and recording sales. It runs on
+Android, iOS and the web with Expo, and every device shares one cloud database.
 
 [Open the web app](https://java-react-native-app.vercel.app) · [Database and design notes](docs/README.md)
+
+Design: [context diagram](docs/04-system-diagrams.md#42-context-diagram-dfd-level-0) · [processing diagram](docs/04-system-diagrams.md#43-processing-diagram-dfd-level-1) · [screen input and output](docs/09-screen-io-design.md)
 
 ![Daily overview with sales totals and stock alerts](docs/screenshots/desktop-overview.png)
 
@@ -11,7 +13,7 @@ Android, iOS and the web with Expo and SQLite. Each device or browser profile ke
 | --- | --- |
 | <img src="docs/screenshots/mobile-inventory.png" alt="Inventory batches and expiry filters on a phone" width="270"> | <img src="docs/screenshots/dark-mode-receipt.png" alt="Completed checkout receipt with payment and line items" width="510"> |
 
-The screenshots use sample records and show the previous visual theme. The current UI uses navy, electric blue and lime with illustrated panels and animated interactions. See also the previous [sign-in screen](docs/screenshots/sign-in.jpg).
+The screenshots use sample records. See also the [sign-in screen](docs/screenshots/sign-in.jpg).
 
 ## Architecture
 
@@ -72,9 +74,9 @@ For a throw-away demo database with sample inventory and sales, run the server w
 
 | Screen | Actions |
 | --- | --- |
-| Overview | Review net sales, recent orders, and batches or medicines that need attention. |
+| Overview | Review net sales and the 7-day trend, recent orders, and batches or medicines that need attention. |
 | Medicines | Search by name or barcode, check stock, and manage the catalogue. |
-| Sell | Build a cart, record prescriptions for Rx items, take payment, and issue a receipt. |
+| Sell | Build a cart, record prescriptions for Rx items, take payment, work out the change, and issue a receipt. |
 | Inventory | Receive batches, check expiry dates, and view the stock movement log. |
 | More | Open orders and refunds, reports, customers, suppliers, staff accounts, settings, and backups. |
 
