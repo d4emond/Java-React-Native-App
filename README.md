@@ -115,4 +115,10 @@ npx expo export --platform web
 | `src/services/` | Checkout, inventory, permissions and accounts |
 | `tests/` | Database, server, workflow and translation tests |
 
+## Contributors
+
+- [d4emond](https://github.com/d4emond)
+- [hosooub703-ui](https://github.com/hosooub703-ui)
+- [Mubi0414](https://github.com/Mubi0414)
+
 Bundled blister-pack photo by [Melany](https://unsplash.com/photos/a-close-up-of-a-pack-of-pills-on-a-table-VK8-NUvKdqQ).
