@@ -2,8 +2,9 @@ import { useSQLiteContext } from './db/remoteDb';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 import { friendlyError } from './db/errors';
-import { clearSession } from './rpc/client';
+import { clearSession, setSessionExpiredHandler } from './rpc/client';
 import { serialized } from './db/transaction';
+import { DEFAULT_SETTINGS } from './db/schema';
 import { getSettings } from './services/settings';
 import type { SessionUser } from './services/permissions';
 import { createFirstAdministrator, hasAccounts, login as loginService, type FirstAdministratorInput } from './services/users';
@@ -91,16 +92,27 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    setSessionExpiredHandler(() => setUser(null));
+    return () => setSessionExpiredHandler(() => {});
+  }, []);
+
+  useEffect(() => {
     if (!user) return;
+    let current = true;
+    let lockMinutes = Number(DEFAULT_SETTINGS.auto_lock_minutes);
     const timer = setInterval(async () => {
-      const { auto_lock_minutes } = await getSettings(db);
-      if (Date.now() - lastActivity.current > auto_lock_minutes * 60_000) {
-        clearSession();
-        setUser(null);
+      try {
+        lockMinutes = (await getSettings(db)).auto_lock_minutes;
+      } catch {
+        // Offline: still lock, using the last known limit.
       }
+      if (current && Date.now() - lastActivity.current > lockMinutes * 60_000) logout();
     }, 30_000);
-    return () => clearInterval(timer);
-  }, [db, user]);
+    return () => {
+      current = false;
+      clearInterval(timer);
+    };
+  }, [db, logout, user]);
 
   const value = useMemo(
     () => ({ user, needsSetup, setupError, retrySetupCheck, createAdministrator, login, logout, touch }),

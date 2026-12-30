@@ -16,14 +16,21 @@ export function clearSession() {
   token = null;
 }
 
+let onSessionExpired = () => {};
+/** Called when the server no longer accepts the token (expired, or the account was deactivated). */
+export function setSessionExpiredHandler(handler: () => void) {
+  onSessionExpired = handler;
+}
+
 type Wire = { ok: true; result: unknown; token?: string } | { ok: false; error: { message: string; kind: 'validation' | 'permission' | 'app' | 'other'; fields?: Record<string, string> } };
 
 async function post(module: string, fn: string, args: unknown[]): Promise<unknown> {
+  const sentToken = token;
   let response: Response;
   try {
     response = await fetch(`${API_URL}/api/rpc`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', ...(token ? { authorization: `Bearer ${token}` } : {}) },
+      headers: { 'content-type': 'application/json', ...(sentToken ? { authorization: `Bearer ${sentToken}` } : {}) },
       body: JSON.stringify({ module, fn, args, lang: getLanguage() }),
     });
   } catch {
@@ -37,8 +44,10 @@ async function post(module: string, fn: string, args: unknown[]): Promise<unknow
   }
   if (!body.ok) {
     const { message, kind, fields } = body.error;
-    if (response.status === 401 && token) {
-      token = null; // expired: the next sign-in starts a new session
+    // A late reply to an old token must not end a newer session.
+    if (response.status === 401 && sentToken && sentToken === token) {
+      token = null;
+      onSessionExpired();
     }
     if (kind === 'validation' && fields) throw new ValidationError(fields);
     if (kind === 'permission') throw Object.assign(new PermissionError('users.manage'), { message });
