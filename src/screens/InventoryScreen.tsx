@@ -30,13 +30,14 @@ import {
   type BadgeTone,
 } from '../components/ui';
 import { useDbQuery } from '../db/DataContext';
-import { getBatch, listBatches, listMedicines, listMovements, listSuppliers, type Batch, type BatchState, type BatchView, type Medicine } from '../db/repository';
+import { getBatch, listBatches, listCategories, listMedicines, listMovements, listSuppliers, type Batch, type BatchState, type BatchView, type Medicine } from '../db/repository';
 import { daysLabel, dateTime, formatNumber, medicineLabel, money, shortDate, todayIso } from '../format';
 import { useI18n, type TranslationKey } from '../i18n';
 import { adjustStock, receiveBatch, setBatchActive, writeOffStock } from '../services/inventory';
 import { can } from '../services/permissions';
 import { useUser } from '../session';
 import { makeStyles, useTheme } from '../theme';
+import { useMedicineForm } from './useMedicineForm';
 import { useIntent, type Intent, type Navigate } from './navigation';
 
 const VIEWS: [BatchView, TranslationKey][] = [
@@ -86,6 +87,17 @@ export function InventoryScreen({ intent, onNavigate }: { intent?: Intent | null
   const emptyHint = filtered ? 'inventory.adjustFilters' : canReceive ? needsMedicine ? 'inventory.medicineRequired' : 'inventory.emptyHint' : undefined;
   const [selected, setSelected] = useState<number | null>(null);
   const [receiving, setReceiving] = useState(false);
+  const [newMedicineId, setNewMedicineId] = useState<number | null>(null);
+  const { data: categories } = useDbQuery((db) => listCategories(db));
+  // A medicine needs a category, which only administrators can create.
+  const canAddMedicine = can(user, 'medicines.write') && !!categories && (categories.length > 0 || can(user, 'categories.write'));
+  // This screen lists batches, so a new medicine only shows up once stock is received: go straight to that form.
+  const { openNew, medicineForm } = useMedicineForm(categories, (id) => {
+    setNewMedicineId(id);
+    if (canReceive) setReceiving(true);
+  });
+  const addMedicine = canAddMedicine ? openNew : () => onNavigate('medicines');
+  const addMedicineLabel = t(canAddMedicine ? 'medicines.add' : 'medicines.title');
   // From Today: "Expired batches" / "Expiring soon" open the matching view, "Receive stock" the form.
   useIntent(intent, (value) => {
     if (value === 'receive') {
@@ -106,7 +118,7 @@ export function InventoryScreen({ intent, onNavigate }: { intent?: Intent | null
         subtitle={shown === undefined ? undefined : tn('count.shown', shown)}
         action={canReceive ? (
           needsMedicine
-            ? <Button title={t('medicines.title')} icon="medkit-outline" onPress={() => onNavigate('medicines')} />
+            ? <Button title={addMedicineLabel} icon="medkit-outline" onPress={addMedicine} />
             : <Button title={t('inventory.receiveTitle')} icon="add" onPress={() => setReceiving(true)} disabled={!medicines} />
         ) : undefined}
       />
@@ -136,6 +148,9 @@ export function InventoryScreen({ intent, onNavigate }: { intent?: Intent | null
                   <Chip key={key} label={t(label)} active={view === key} onPress={() => setView(key)} />
                 ))}
               </View>
+            ) : null}
+            {mode === 'batches' && canAddMedicine && !needsMedicine ? (
+              <Button title={t('medicines.add')} variant="secondary" icon="medkit-outline" small style={styles.addButton} onPress={openNew} />
             ) : null}
           </View>
           {mode === 'batches' ? (
@@ -220,21 +235,27 @@ export function InventoryScreen({ intent, onNavigate }: { intent?: Intent | null
       </View>
 
       <BatchDetail batchId={selected} onClose={() => setSelected(null)} />
+      {medicineForm}
       <ReceiveForm
+        key={newMedicineId}
+        initialMedicineId={newMedicineId}
         medicines={medicines}
         visible={receiving}
         onClose={() => setReceiving(false)}
-        onOpenMedicines={() => onNavigate('medicines')}
+        addMedicineLabel={addMedicineLabel}
+        onAddMedicine={addMedicine}
       />
     </ScrollView>
   );
 }
 
-function ReceiveForm({ medicines, visible, onClose, onOpenMedicines }: {
+function ReceiveForm({ initialMedicineId, medicines, visible, onClose, addMedicineLabel, onAddMedicine }: {
+  initialMedicineId: number | null;
   medicines?: Medicine[];
   visible: boolean;
   onClose: () => void;
-  onOpenMedicines: () => void;
+  addMedicineLabel: string;
+  onAddMedicine: () => void;
 }) {
   const { t } = useI18n();
   const styles = useStyles();
@@ -243,7 +264,7 @@ function ReceiveForm({ medicines, visible, onClose, onOpenMedicines }: {
   const db = useSQLiteContext();
   const user = useUser();
   const { data: suppliers } = useDbQuery((db) => listSuppliers(db));
-  const [form, setForm] = useState(emptyReceive);
+  const [form, setForm] = useState(() => ({ ...emptyReceive(), medicine_id: initialMedicineId }));
   const { errors, error, saving, submit, reset } = useSubmit();
   const set = <K extends keyof typeof form>(key: K) => (value: (typeof form)[K]) => setForm((f) => ({ ...f, [key]: value }));
 
@@ -261,13 +282,14 @@ function ReceiveForm({ medicines, visible, onClose, onOpenMedicines }: {
     }
   };
 
-  if (medicines?.length === 0) {
+  // A medicine added a moment ago may not be in the list yet.
+  if (medicines?.length === 0 && form.medicine_id === null) {
     return (
       <Sheet
         visible={visible}
         title={t('inventory.receiveTitle')}
         onClose={close}
-        footer={<Button title={t('medicines.title')} icon="medkit-outline" onPress={() => { close(); onOpenMedicines(); }} />}
+        footer={<Button title={addMedicineLabel} icon="medkit-outline" onPress={() => { close(); onAddMedicine(); }} />}
       >
         <EmptyState icon="medkit-outline" text={t('medicines.noActive')} hint={t('inventory.medicineRequired')} />
       </Sheet>
@@ -454,6 +476,7 @@ const useStyles = makeStyles((colors) => ({
   modeField: { width: 268 },
   searchField: { flex: 1, minWidth: 0 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingBottom: 18 },
+  addButton: { alignSelf: 'flex-start', marginBottom: 18 },
   status: { padding: 16 },
   tableHeading: { backgroundColor: colors.surfaceAlt, borderBottomWidth: 1, borderBottomColor: colors.border, paddingVertical: 11, paddingHorizontal: 16 },
   columnHeading: { color: colors.muted, fontSize: 12, fontWeight: '600' },

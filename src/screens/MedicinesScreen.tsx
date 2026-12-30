@@ -5,8 +5,7 @@ import { Linking, ScrollView, View } from 'react-native';
 import { Text } from '../components/Text';
 import { FormGlyph } from '../components/brand';
 import { confirmAction, useToast } from '../components/feedback';
-import { FormModal } from '../components/FormModal';
-import { useAction, useSubmit } from '../components/hooks';
+import { useAction } from '../components/hooks';
 import { SelectField } from '../components/SelectField';
 import { Sheet } from '../components/Sheet';
 import {
@@ -16,7 +15,6 @@ import {
   Chip,
   EmptyState,
   ErrorBanner,
-  Field,
   Icon,
   LoadingState,
   KeyValue,
@@ -26,7 +24,6 @@ import {
   SearchBar,
   SectionTitle,
   StockMeter,
-  ToggleField,
   screen,
 } from '../components/ui';
 import { useDbQuery } from '../db/DataContext';
@@ -34,12 +31,12 @@ import { EMONOS_CATALOG_DATE, emonosProductUrl } from '../db/emonosCatalog';
 import { listBatches, listCategories, listMedicines, type Medicine, type MedicineFilter } from '../db/repository';
 import { daysLabel, formatNumber, medicineLabel, money, shortDate } from '../format';
 import { useI18n, type TranslationKey } from '../i18n';
-import { createCategory, createMedicine, DOSAGE_FORMS, importEmonosMedicines, setMedicineActive, updateMedicine, type DosageForm, type MedicineInput } from '../services/catalog';
+import { importEmonosMedicines, setMedicineActive, type DosageForm } from '../services/catalog';
 import { can } from '../services/permissions';
-import { getSettings } from '../services/settings';
 import { friendlyError } from '../db/errors';
 import { useUser } from '../session';
 import { makeStyles, useTheme } from '../theme';
+import { useMedicineForm } from './useMedicineForm';
 import { useIntent, type Intent, type Navigate } from './navigation';
 
 const FILTERS: [MedicineFilter, TranslationKey][] = [
@@ -49,21 +46,6 @@ const FILTERS: [MedicineFilter, TranslationKey][] = [
   ['rx', 'medicines.filter.rx'],
   ['inactive', 'medicines.filter.inactive'],
 ];
-
-type Form = Omit<MedicineInput, 'selling_price' | 'min_stock_level'> & { selling_price: string; min_stock_level: string };
-
-const emptyForm = (minStock: number): Form => ({
-  category_id: null,
-  brand_name: '',
-  generic_name: '',
-  strength: '',
-  dosage_form: 'TABLET',
-  unit: '',
-  barcode: '',
-  selling_price: '',
-  min_stock_level: String(minStock),
-  requires_prescription: false,
-});
 
 export function MedicinesScreen({ intent, onNavigate }: { intent?: Intent | null; onNavigate: Navigate }) {
   const { t, tn } = useI18n();
@@ -91,11 +73,9 @@ export function MedicinesScreen({ intent, onNavigate }: { intent?: Intent | null
   const filtered = !!search.trim() || filter !== 'all' || categoryId !== null;
   const emptyHint = filtered ? 'medicines.emptyHint' : noCategories ? 'medicines.categoryRequired' : canEdit ? 'medicines.addFirst' : undefined;
 
-  const [editing, setEditing] = useState<Medicine | 'new' | null>(null);
-  const [form, setForm] = useState<Form>(emptyForm(10));
   const [detail, setDetail] = useState<Medicine | null>(null);
   const [importing, setImporting] = useState(false);
-  const { errors, error: saveError, saving, submit, reset } = useSubmit();
+  const { openNew, openEdit, medicineForm } = useMedicineForm(categories);
   const run = useAction();
   const toast = useToast();
 
@@ -119,48 +99,10 @@ export function MedicinesScreen({ intent, onNavigate }: { intent?: Intent | null
     }
   };
 
-  const openNew = async () => {
-    const settings = await getSettings(db);
-    reset();
-    setForm(emptyForm(settings.default_min_stock));
-    setEditing('new');
-  };
-
-  const openEdit = (m: Medicine) => {
-    reset();
-    setForm({
-      category_id: m.category_id,
-      brand_name: m.brand_name,
-      generic_name: m.generic_name,
-      strength: m.strength ?? '',
-      dosage_form: m.dosage_form,
-      unit: m.unit,
-      barcode: m.barcode ?? '',
-      selling_price: String(m.selling_price),
-      min_stock_level: String(m.min_stock_level),
-      requires_prescription: !!m.requires_prescription,
-    });
-    setDetail(null);
-    setEditing(m);
-  };
-
-  const addCategory = (category_name: string) =>
-    run(async () => {
-      const id = await createCategory(db, user, { category_name });
-      setForm((f) => ({ ...f, category_id: id }));
-    });
-
-  const save = async () => {
-    const ok = await submit<unknown>(() => (editing === 'new' ? createMedicine(db, user, form) : updateMedicine(db, user, (editing as Medicine).medicine_id, form)));
-    if (ok !== undefined) setEditing(null);
-  };
-
   const toggleActive = async (m: Medicine) => {
     if (m.is_active && !(await confirmAction(t('medicines.deactivateTitle'), t('medicines.deactivateBody', { name: medicineLabel(m) }), t('medicines.deactivate')))) return;
     if (await run(() => setMedicineActive(db, user, m.medicine_id, !m.is_active), m.is_active ? t('medicines.deactivated') : t('medicines.reactivated'))) setDetail(null);
   };
-
-  const set = <K extends keyof Form>(key: K) => (value: Form[K]) => setForm((f) => ({ ...f, [key]: value }));
 
   return (
     <ScrollView contentContainerStyle={screen.content} keyboardShouldPersistTaps="handled">
@@ -274,54 +216,11 @@ export function MedicinesScreen({ intent, onNavigate }: { intent?: Intent | null
       <MedicineDetail
         medicine={detail}
         onClose={() => setDetail(null)}
-        onEdit={canEdit ? openEdit : undefined}
+        onEdit={canEdit ? (m) => { setDetail(null); openEdit(m); } : undefined}
         onToggleActive={canEdit ? toggleActive : undefined}
       />
 
-      <FormModal
-        visible={editing !== null}
-        title={editing === 'new' ? t('medicines.add') : t('medicines.edit')}
-        onClose={() => setEditing(null)}
-        onSubmit={save}
-        submitting={saving}
-        error={saveError}
-      >
-        <Field label={t('field.brandName')} value={form.brand_name} onChangeText={set('brand_name')} error={errors.brand_name} placeholder={t('medicines.brandPlaceholder')} />
-        <Field label={t('medicines.genericLabel')} value={form.generic_name} onChangeText={set('generic_name')} error={errors.generic_name} placeholder={t('medicines.genericPlaceholder')} />
-        <SelectField
-          label={t('field.category')}
-          value={form.category_id}
-          onChange={set('category_id')}
-          error={errors.category_id}
-          onCreate={can(user, 'categories.write') ? addCategory : undefined}
-          options={(categories ?? []).map((c) => ({ value: c.category_id, label: c.category_name }))}
-        />
-        <View style={styles.pair}>
-          <View style={{ flex: 1 }}>
-            <Field label={t('field.strength')} value={form.strength ?? ''} onChangeText={set('strength')} error={errors.strength} placeholder={t('medicines.strengthPlaceholder')} />
-          </View>
-          <View style={{ flex: 1 }}>
-            <SelectField
-              label={t('field.dosageForm')}
-              value={form.dosage_form}
-              onChange={set('dosage_form')}
-              error={errors.dosage_form}
-              options={DOSAGE_FORMS.map((f) => ({ value: f, label: t(`dosage.${f}`) }))}
-            />
-          </View>
-        </View>
-        <Field label={t('field.unitSold')} value={form.unit} onChangeText={set('unit')} error={errors.unit} placeholder={t('medicines.unitPlaceholder')} />
-        <View style={styles.pair}>
-          <View style={{ flex: 1 }}>
-            <Field label={t('field.sellingPriceMnt')} value={form.selling_price} onChangeText={set('selling_price')} error={errors.selling_price} keyboardType="number-pad" />
-          </View>
-          <View style={{ flex: 1 }}>
-            <Field label={t('field.minStockLevel')} value={form.min_stock_level} onChangeText={set('min_stock_level')} error={errors.min_stock_level} keyboardType="number-pad" />
-          </View>
-        </View>
-        <Field label={t('field.barcodeOptional')} value={form.barcode ?? ''} onChangeText={set('barcode')} error={errors.barcode} keyboardType="number-pad" />
-        <ToggleField label={t('medicines.rxOnly')} value={form.requires_prescription} onChange={set('requires_prescription')} hint={t('medicines.rxHint')} />
-      </FormModal>
+      {medicineForm}
     </ScrollView>
   );
 }
@@ -432,7 +331,6 @@ const useStyles = makeStyles((colors) => ({
   name: { fontSize: 15, fontWeight: '600', color: colors.text, flexShrink: 1 },
   price: { fontSize: 14, fontWeight: '700', color: colors.text, fontVariant: ['tabular-nums'] },
   muted: { fontSize: 13, color: colors.muted, flexShrink: 1 },
-  pair: { flexDirection: 'row', gap: 10 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   right: { alignItems: 'flex-end', gap: 4, flexShrink: 0 },
   stock: { gap: 4 },
