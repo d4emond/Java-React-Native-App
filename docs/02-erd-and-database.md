@@ -31,19 +31,19 @@ Use this one in your report's introduction or on a slide. Every relationship is 
 
 ```mermaid
 erDiagram
-    CATEGORIES       ||--o{ MEDICINES        : classifies
-    MEDICINES        ||--o{ MEDICINE_BATCHES : "is stocked as"
-    SUPPLIERS        |o--o{ MEDICINE_BATCHES : supplies
-    MEDICINE_BATCHES ||--|{ STOCK_MOVEMENTS  : "has history"
-    USERS            ||--o{ STOCK_MOVEMENTS  : records
-    USERS            ||--o{ ORDERS           : processes
-    CUSTOMERS        |o--o{ ORDERS           : places
-    ORDERS           ||--|{ ORDER_ITEMS      : contains
-    MEDICINES        ||--o{ ORDER_ITEMS      : "is sold as"
-    ORDER_ITEMS      |o--o{ STOCK_MOVEMENTS  : "is fulfilled by"
-    CUSTOMERS        |o--o{ PRESCRIPTIONS    : "is patient on"
-    USERS            ||--o{ PRESCRIPTIONS    : verifies
-    PRESCRIPTIONS    |o--o{ ORDER_ITEMS      : authorizes
+    CATEGORIES       ||--o{ MEDICINES        : "ангилна"
+    MEDICINES        ||--o{ MEDICINE_BATCHES : "цувралаар нөөцлөгдөнө"
+    SUPPLIERS        |o--o{ MEDICINE_BATCHES : "нийлүүлнэ"
+    MEDICINE_BATCHES ||--|{ STOCK_MOVEMENTS  : "түүхтэй"
+    USERS            ||--o{ STOCK_MOVEMENTS  : "бүртгэнэ"
+    USERS            ||--o{ ORDERS           : "боловсруулна"
+    CUSTOMERS        |o--o{ ORDERS           : "захиална"
+    ORDERS           ||--|{ ORDER_ITEMS      : "агуулна"
+    MEDICINES        ||--o{ ORDER_ITEMS      : "зарагдана"
+    ORDER_ITEMS      |o--o{ STOCK_MOVEMENTS  : "хангагдана"
+    CUSTOMERS        |o--o{ PRESCRIPTIONS    : "өвчтөн нь"
+    USERS            ||--o{ PRESCRIPTIONS    : "баталгаажуулна"
+    PRESCRIPTIONS    |o--o{ ORDER_ITEMS      : "зөвшөөрнө"
 ```
 
 ## 2.3 Logical ERD (with attributes and keys)
@@ -78,7 +78,7 @@ erDiagram
         TEXT dosage_form
         TEXT unit
         TEXT barcode UK
-        INTEGER selling_price "MNT"
+        INTEGER selling_price "₮"
         INTEGER min_stock_level
         INTEGER requires_prescription "0/1"
         INTEGER is_active
@@ -97,14 +97,14 @@ erDiagram
     MEDICINE_BATCHES {
         INTEGER batch_id PK
         INTEGER medicine_id FK
-        INTEGER supplier_id FK "nullable"
+        INTEGER supplier_id FK "хоосон байж болно"
         TEXT batch_number
-        INTEGER purchase_price "MNT per unit"
+        INTEGER purchase_price "нэгжийн үнэ, ₮"
         INTEGER quantity_received
         INTEGER quantity_remaining
         TEXT received_date
         TEXT expiry_date
-        INTEGER is_active "0 = quarantined/recalled"
+        INTEGER is_active "0 = тусгаарласан/татсан"
         TEXT created_at
     }
     CUSTOMERS {
@@ -117,7 +117,7 @@ erDiagram
     }
     PRESCRIPTIONS {
         INTEGER prescription_id PK
-        INTEGER customer_id FK "nullable"
+        INTEGER customer_id FK "хоосон байж болно"
         INTEGER verified_by FK "users"
         TEXT patient_name
         TEXT prescriber_name
@@ -129,7 +129,7 @@ erDiagram
     ORDERS {
         INTEGER order_id PK
         TEXT order_number UK
-        INTEGER customer_id FK "nullable = walk-in"
+        INTEGER customer_id FK "хоосон = бүртгэлгүй үйлчлүүлэгч"
         INTEGER user_id FK
         TEXT status "PENDING | COMPLETED | CANCELLED | REFUNDED"
         TEXT payment_method "CASH | CARD | QPAY | OTHER"
@@ -147,9 +147,9 @@ erDiagram
         INTEGER order_item_id PK
         INTEGER order_id FK
         INTEGER medicine_id FK
-        INTEGER prescription_id FK "nullable"
+        INTEGER prescription_id FK "хоосон байж болно"
         INTEGER quantity
-        INTEGER unit_price "price at time of sale"
+        INTEGER unit_price "борлуулах үеийн үнэ"
         INTEGER line_total
         INTEGER quantity_returned
     }
@@ -157,9 +157,9 @@ erDiagram
         INTEGER movement_id PK
         INTEGER batch_id FK
         INTEGER user_id FK
-        INTEGER order_item_id FK "nullable"
+        INTEGER order_item_id FK "хоосон байж болно"
         TEXT movement_type "RECEIPT | SALE | RETURN | ADJUSTMENT | WRITE_OFF"
-        INTEGER quantity_change "signed"
+        INTEGER quantity_change "тэмдэгтэй (+/−)"
         TEXT reason
         TEXT movement_date
     }
@@ -169,19 +169,19 @@ erDiagram
         TEXT updated_at
     }
 
-    CATEGORIES       ||--o{ MEDICINES        : classifies
-    MEDICINES        ||--o{ MEDICINE_BATCHES : "is stocked as"
-    SUPPLIERS        |o--o{ MEDICINE_BATCHES : supplies
-    MEDICINE_BATCHES ||--|{ STOCK_MOVEMENTS  : "has history"
-    USERS            ||--o{ STOCK_MOVEMENTS  : records
-    USERS            ||--o{ ORDERS           : processes
-    CUSTOMERS        |o--o{ ORDERS           : places
-    ORDERS           ||--|{ ORDER_ITEMS      : contains
-    MEDICINES        ||--o{ ORDER_ITEMS      : "is sold as"
-    ORDER_ITEMS      |o--o{ STOCK_MOVEMENTS  : "is fulfilled by"
-    CUSTOMERS        |o--o{ PRESCRIPTIONS    : "is patient on"
-    USERS            ||--o{ PRESCRIPTIONS    : verifies
-    PRESCRIPTIONS    |o--o{ ORDER_ITEMS      : authorizes
+    CATEGORIES       ||--o{ MEDICINES        : "ангилна"
+    MEDICINES        ||--o{ MEDICINE_BATCHES : "цувралаар нөөцлөгдөнө"
+    SUPPLIERS        |o--o{ MEDICINE_BATCHES : "нийлүүлнэ"
+    MEDICINE_BATCHES ||--|{ STOCK_MOVEMENTS  : "түүхтэй"
+    USERS            ||--o{ STOCK_MOVEMENTS  : "бүртгэнэ"
+    USERS            ||--o{ ORDERS           : "боловсруулна"
+    CUSTOMERS        |o--o{ ORDERS           : "захиална"
+    ORDERS           ||--|{ ORDER_ITEMS      : "агуулна"
+    MEDICINES        ||--o{ ORDER_ITEMS      : "зарагдана"
+    ORDER_ITEMS      |o--o{ STOCK_MOVEMENTS  : "хангагдана"
+    CUSTOMERS        |o--o{ PRESCRIPTIONS    : "өвчтөн нь"
+    USERS            ||--o{ PRESCRIPTIONS    : "баталгаажуулна"
+    PRESCRIPTIONS    |o--o{ ORDER_ITEMS      : "зөвшөөрнө"
 ```
 
 The diagram is also available as an image, [`erd/pharmacare-erd.png`](erd/pharmacare-erd.png) (and [`.svg`](erd/pharmacare-erd.svg)). A ready-to-paste version for **dbdiagram.io** is in [`erd/pharmacare.dbml`](erd/pharmacare.dbml). See

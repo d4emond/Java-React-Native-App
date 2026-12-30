@@ -4,28 +4,28 @@
 
 ```mermaid
 flowchart TD
-    Login[Login] --> Tabs
-    subgraph Tabs["Bottom tab bar"]
-        T1[🏠 Dashboard]
-        T2[💊 Medicines]
-        T3[🛒 Sell]
-        T4[📦 Inventory]
-        T5[☰ More]
+    Login[Нэвтрэх] --> Tabs
+    subgraph Tabs["Доод цэс"]
+        T1[🏠 Тойм]
+        T2[💊 Эмүүд]
+        T3[🛒 Борлуулалт]
+        T4[📦 Нөөц]
+        T5[☰ Бусад]
     end
-    T2 --> M1[Medicine detail] --> M2[Add / edit medicine]
+    T2 --> M1[Эмийн дэлгэрэнгүй] --> M2[Эм нэмэх / засах]
     M1 --> I2
-    T3 --> C1[Cart] --> C2[Checkout] --> C3[Receipt]
-    C1 --> RX[Prescription form]
-    T4 --> I1[Batch list] --> I2[Batch detail & movement history]
-    T4 --> I3[Receive stock]
-    I2 --> I4[Adjust / write off]
-    T5 --> O1[Orders] --> O2[Order detail] --> O3[Refund]
-    T5 --> CU[Customers] --> CU2[Customer detail + orders]
-    T5 --> SU[Suppliers]
-    T5 --> RP[Reports]
-    T5 --> US[Staff accounts]
-    T5 --> ST[Settings]
-    T5 --> SQL[SQL console: administrator only]
+    T3 --> C1[Сагс] --> C2[Төлбөр тооцоо] --> C3[Баримт]
+    C1 --> RX[Жорын маягт]
+    T4 --> I1[Цувралын жагсаалт] --> I2[Цувралын дэлгэрэнгүй ба хөдөлгөөний түүх]
+    T4 --> I3[Нөөц хүлээн авах]
+    I2 --> I4[Тохируулах / актлах]
+    T5 --> O1[Захиалгууд] --> O2[Захиалгын дэлгэрэнгүй] --> O3[Буцаалт]
+    T5 --> CU[Үйлчлүүлэгчид] --> CU2[Үйлчлүүлэгчийн дэлгэрэнгүй + захиалга]
+    T5 --> SU[Нийлүүлэгчид]
+    T5 --> RP[Тайлан]
+    T5 --> US[Ажилтнуудын бүртгэл]
+    T5 --> ST[Тохиргоо]
+    T5 --> SQL[SQL консол: зөвхөн администратор]
 ```
 
 The same five tabs appear in a bottom bar on phones and a sidebar on wider screens. Less frequent screens go under **More**.

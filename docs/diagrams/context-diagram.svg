@@ -1,59 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" width="1500" height="900" role="img" aria-labelledby="t d" font-family="'IBM Plex Sans','Segoe UI',Arial,sans-serif"><title id="t">PharmaCare context diagram (DFD level 0)</title><desc id="d">PharmaCare as one process, with the six external entities around it and the data flowing in and out.</desc><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#141D38"/></marker></defs><rect width="1500" height="900" fill="#FFFFFF"/>
-<text x="40" y="48.0" font-size="26" font-weight="700" fill="#172039" text-anchor="start">Context diagram (DFD level 0)</text>
-<text x="40" y="76.0" font-size="15" font-weight="400" fill="#5E6A82" text-anchor="start">The whole system as one process. Boxes are external entities; arrows are data flows.</text>
+<svg lang="mn" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 900" width="1500" height="900" role="img" aria-labelledby="t d" font-family="'IBM Plex Sans','Segoe UI',Arial,sans-serif"><title id="t">PharmaCare контекст диаграмм (DFD 0-р түвшин)</title><desc id="d">PharmaCare-ийг нэг процесс болгож, гаднах зургаан оролцогч болон орох, гарах өгөгдлийн урсгалыг харуулав.</desc><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#141D38"/></marker></defs><rect width="1500" height="900" fill="#FFFFFF"/>
+<text x="40" y="48.0" font-size="26" font-weight="700" fill="#172039" text-anchor="start">Контекст диаграмм (DFD 0-р түвшин)</text>
+<text x="40" y="76.0" font-size="15" font-weight="400" fill="#5E6A82" text-anchor="start">Бүх системийг нэг процесс болгон харуулав. Хайрцаг нь гаднах оролцогч, сум нь өгөгдлийн урсгал.</text>
 <rect x="610" y="120" width="280" height="700" rx="28" fill="#141D38" stroke="#141D38" stroke-width="1.6"/>
 <rect x="724.0" y="385" width="52" height="40" rx="12" fill="#D6F68A" stroke="#D6F68A" stroke-width="1.6"/>
 <text x="750.0" y="413.0" font-size="22" font-weight="700" fill="#141D38" text-anchor="middle">0</text>
 <text x="750.0" y="468.0" font-size="30" font-weight="700" fill="#FFFFFF" text-anchor="middle">PharmaCare</text>
-<text x="750.0" y="498.0" font-size="16" font-weight="400" fill="#B7C4E2" text-anchor="middle">pharmacy management</text>
-<text x="750.0" y="518.8" font-size="16" font-weight="400" fill="#B7C4E2" text-anchor="middle">system</text>
+<text x="750.0" y="498.0" font-size="16" font-weight="400" fill="#B7C4E2" text-anchor="middle">эмийн сангийн</text>
+<text x="750.0" y="518.8" font-size="16" font-weight="400" fill="#B7C4E2" text-anchor="middle">удирдлагын систем</text>
 <rect x="40" y="155" width="230" height="120" rx="0" fill="#F3F5FA" stroke="#141D38" stroke-width="1.6"/>
-<text x="155.0" y="211.0" font-size="18" font-weight="600" fill="#172039" text-anchor="middle">Administrator</text>
-<text x="155.0" y="233.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">staff</text>
+<text x="155.0" y="211.0" font-size="18" font-weight="600" fill="#172039" text-anchor="middle">Администратор</text>
+<text x="155.0" y="233.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">ажилтан</text>
 <polyline points="270,189 610,189" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
-<text x="440.0" y="162.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">login, staff accounts, categories,</text>
-<text x="440.0" y="179.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">pharmacy settings, SQL queries</text>
+<text x="440.0" y="162.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">нэвтрэлт, ажилтны бүртгэл,</text>
+<text x="440.0" y="179.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">ангилал, тохиргоо, SQL асуулга</text>
 <polyline points="610,245 270,245" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
-<text x="440.0" y="265.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">all reports including profit,</text>
-<text x="440.0" y="282.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">staff list, query results</text>
+<text x="440.0" y="265.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">ашгийн тайлан зэрэг бүх тайлан,</text>
+<text x="440.0" y="282.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">ажилтны жагсаалт, асуулгын үр дүн</text>
 <rect x="40" y="410" width="230" height="120" rx="0" fill="#F3F5FA" stroke="#141D38" stroke-width="1.6"/>
-<text x="155.0" y="466.0" font-size="18" font-weight="600" fill="#172039" text-anchor="middle">Pharmacist</text>
-<text x="155.0" y="488.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">staff</text>
+<text x="155.0" y="466.0" font-size="18" font-weight="600" fill="#172039" text-anchor="middle">Эм зүйч</text>
+<text x="155.0" y="488.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">ажилтан</text>
 <polyline points="270,444 610,444" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
-<text x="440.0" y="417.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">login, medicines, suppliers, batches,</text>
-<text x="440.0" y="434.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">prescriptions, stock changes, refunds</text>
+<text x="440.0" y="417.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">нэвтрэлт, эм, нийлүүлэгч, цуврал,</text>
+<text x="440.0" y="434.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">жор, нөөцийн өөрчлөлт, буцаалт</text>
 <polyline points="610,500 270,500" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
-<text x="440.0" y="520.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">dashboard, expiry and low-stock</text>
-<text x="440.0" y="537.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">alerts, stock and sales reports</text>
+<text x="440.0" y="520.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">тойм, хугацаа ба үлдэгдлийн</text>
+<text x="440.0" y="537.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">анхааруулга, нөөц, борлуулалтын тайлан</text>
 <rect x="40" y="665" width="230" height="120" rx="0" fill="#F3F5FA" stroke="#141D38" stroke-width="1.6"/>
-<text x="155.0" y="721.0" font-size="18" font-weight="600" fill="#172039" text-anchor="middle">Cashier</text>
-<text x="155.0" y="743.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">staff</text>
+<text x="155.0" y="721.0" font-size="18" font-weight="600" fill="#172039" text-anchor="middle">Кассчин</text>
+<text x="155.0" y="743.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">ажилтан</text>
 <polyline points="270,699 610,699" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
-<text x="440.0" y="672.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">login, cart, quantities, discount,</text>
-<text x="440.0" y="689.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">payment method, cash received</text>
+<text x="440.0" y="672.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">нэвтрэлт, сагс, тоо, хөнгөлөлт,</text>
+<text x="440.0" y="689.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">төлбөрийн хэлбэр, авсан мөнгө</text>
 <polyline points="610,755 270,755" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
-<text x="440.0" y="775.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">prices, available stock,</text>
-<text x="440.0" y="792.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">own sales, change due</text>
+<text x="440.0" y="775.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">үнэ, боломжит үлдэгдэл,</text>
+<text x="440.0" y="792.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">өөрийн борлуулалт, хариулт</text>
 <rect x="1230" y="155" width="230" height="120" rx="0" fill="#F3F5FA" stroke="#141D38" stroke-width="1.6"/>
-<text x="1345.0" y="211.0" font-size="18" font-weight="600" fill="#172039" text-anchor="middle">Customer</text>
-<text x="1345.0" y="233.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">served by staff</text>
+<text x="1345.0" y="211.0" font-size="18" font-weight="600" fill="#172039" text-anchor="middle">Үйлчлүүлэгч</text>
+<text x="1345.0" y="233.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">ажилтан үйлчилнэ</text>
 <polyline points="1230,189 890,189" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
-<text x="1060.0" y="162.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">requested items, prescription,</text>
-<text x="1060.0" y="179.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">payment, returned goods</text>
+<text x="1060.0" y="162.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">хүссэн эм, жор,</text>
+<text x="1060.0" y="179.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">төлбөр, буцаасан бараа</text>
 <polyline points="890,245 1230,245" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
-<text x="1060.0" y="265.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">receipt, change,</text>
-<text x="1060.0" y="282.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">refund</text>
+<text x="1060.0" y="265.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">баримт, хариулт,</text>
+<text x="1060.0" y="282.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">буцаан олголт</text>
 <rect x="1230" y="410" width="230" height="120" rx="0" fill="#F3F5FA" stroke="#141D38" stroke-width="1.6"/>
-<text x="1345.0" y="466.0" font-size="18" font-weight="600" fill="#172039" text-anchor="middle">Supplier</text>
-<text x="1345.0" y="488.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">delivery recorded by staff</text>
+<text x="1345.0" y="466.0" font-size="18" font-weight="600" fill="#172039" text-anchor="middle">Нийлүүлэгч</text>
+<text x="1345.0" y="488.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">ажилтан бүртгэнэ</text>
 <polyline points="1230,444 890,444" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
-<text x="1060.0" y="417.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">delivered goods: batch number,</text>
-<text x="1060.0" y="434.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">quantity, cost, expiry date</text>
+<text x="1060.0" y="417.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">ирсэн бараа: цувралын дугаар,</text>
+<text x="1060.0" y="434.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">тоо, өртөг, дуусах огноо</text>
 <rect x="1230" y="665" width="230" height="120" rx="0" fill="#F3F5FA" stroke="#141D38" stroke-width="1.6"/>
-<text x="1345.0" y="721.0" font-size="18" font-weight="600" fill="#172039" text-anchor="middle">eMonos catalogue</text>
-<text x="1345.0" y="743.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">emonos.mn snapshot</text>
+<text x="1345.0" y="721.0" font-size="18" font-weight="600" fill="#172039" text-anchor="middle">eMonos каталог</text>
+<text x="1345.0" y="743.0" font-size="13" font-weight="400" fill="#5E6A82" text-anchor="middle">emonos.mn-ээс авсан хуулбар</text>
 <polyline points="1230,699 890,699" fill="none" stroke="#141D38" stroke-width="1.6" marker-end="url(#a)"/>
-<text x="1060.0" y="672.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">medicine names, forms</text>
-<text x="1060.0" y="689.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">and list prices</text>
-<text x="40" y="866.0" font-size="14" font-weight="400" fill="#5E6A82" text-anchor="start">Customers and suppliers do not sign in: staff enter their data. The database is part of the system, so it is not an external entity. Each staff role also has the flows of the role below it.</text>
+<text x="1060.0" y="672.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">эмийн нэр, хэлбэр,</text>
+<text x="1060.0" y="689.0" font-size="13.5" font-weight="400" fill="#172039" text-anchor="middle">жагсаалтын үнэ</text>
+<text x="40" y="866.0" font-size="14" font-weight="400" fill="#5E6A82" text-anchor="start">Үйлчлүүлэгч, нийлүүлэгч нэвтэрдэггүй, мэдээллийг нь ажилтан оруулна. Өгөгдлийн сан системийн хэсэг тул гаднах оролцогч биш. Дээд эрх нь доод эрхийнхээ урсгалыг мөн агуулна.</text>
 </svg>

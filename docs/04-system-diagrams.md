@@ -7,26 +7,26 @@ Mermaid, so GitHub renders them; paste one into mermaid.live to export it.
 
 ```mermaid
 flowchart LR
-    Admin(["👤 Administrator"])
-    Pharm(["👤 Pharmacist"])
-    Cash(["👤 Cashier"])
+    Admin(["👤 Администратор"])
+    Pharm(["👤 Эм зүйч"])
+    Cash(["👤 Кассчин"])
 
-    subgraph PharmaCare["PharmaCare app"]
-        UC1([Log in / log out])
-        UC2([View dashboard])
-        UC3([Search medicines])
-        UC4([Manage customers])
-        UC5([Process sale / checkout])
-        UC6([View order history])
-        UC7([Verify prescription])
-        UC8([Receive stock batch])
-        UC9([Adjust / write off stock])
-        UC10([Refund order])
-        UC11([Manage medicines & categories])
-        UC12([Manage suppliers])
-        UC13([View reports])
-        UC14([Manage staff accounts])
-        UC15([Change settings])
+    subgraph PharmaCare["PharmaCare апп"]
+        UC1([Нэвтрэх / гарах])
+        UC2([Тойм харах])
+        UC3([Эм хайх])
+        UC4([Үйлчлүүлэгч удирдах])
+        UC5([Борлуулалт хийх / төлбөр тооцоо])
+        UC6([Захиалгын түүх харах])
+        UC7([Жор баталгаажуулах])
+        UC8([Цуврал хүлээн авах])
+        UC9([Нөөц тохируулах / актлах])
+        UC10([Захиалга буцаах])
+        UC11([Эм ба ангилал удирдах])
+        UC12([Нийлүүлэгч удирдах])
+        UC13([Тайлан харах])
+        UC14([Ажилтны бүртгэл удирдах])
+        UC15([Тохиргоо өөрчлөх])
     end
 
     Cash --- UC1 & UC2 & UC3 & UC4 & UC5 & UC6
@@ -34,7 +34,7 @@ flowchart LR
     Admin --- UC14 & UC15
 
     UC5 -. "«include»" .-> UC3
-    UC5 -. "«extend» Rx item" .-> UC7
+    UC5 -. "«extend» жортой эм" .-> UC7
     UC8 -. "«include»" .-> UC12
 ```
 
@@ -71,113 +71,113 @@ What each screen takes in and shows is in [chapter 9](09-screen-io-design.md).
 
 ```mermaid
 flowchart TD
-    A([Start]) --> B[Open Inventory → Receive stock]
-    B --> C[Select medicine]
-    C --> D[Select supplier, enter batch no., quantity,<br/>purchase price, expiry date]
-    D --> E{Valid?<br/>qty > 0, price ≥ 0,<br/>expiry > today,<br/>batch no. not duplicate}
-    E -- No --> F[Show field errors] --> D
-    E -- Yes --> G[[BEGIN TRANSACTION]]
-    G --> H[Insert medicine_batches row<br/>remaining = 0]
-    H --> I[Insert stock_movements RECEIPT +qty<br/>trigger sets remaining = qty]
+    A([Эхлэл]) --> B[Нөөц → Хүлээн авах хэсгийг нээх]
+    B --> C[Эм сонгох]
+    C --> D[Нийлүүлэгч сонгож, цувралын дугаар, тоо,<br/>худалдан авсан үнэ, дуусах огноо оруулах]
+    D --> E{Зөв үү?<br/>тоо > 0, үнэ ≥ 0,<br/>дуусах огноо > өнөөдөр,<br/>цувралын дугаар давхардаагүй}
+    E -- Үгүй --> F[Талбарын алдааг харуулах] --> D
+    E -- Тийм --> G[[BEGIN TRANSACTION]]
+    G --> H[medicine_batches мөр нэмэх<br/>үлдэгдэл = 0]
+    H --> I[stock_movements RECEIPT +тоо нэмэх<br/>триггер үлдэгдэл = тоо болгоно]
     I --> J[[COMMIT]]
-    J --> K[Refresh stock & alerts]
-    K --> L([End])
+    J --> K[Нөөц ба анхааруулгыг шинэчлэх]
+    K --> L([Төгсгөл])
 ```
 
 ### B. Checkout (process a sale)
 
 ```mermaid
 flowchart TD
-    A([Start]) --> B[Search medicine & add to cart]
-    B --> C{Rx-only?}
-    C -- Yes --> D{Pharmacist logged in<br/>or approves?}
-    D -- No --> E[Block item, ask for pharmacist] --> B
-    D -- Yes --> F[Record / select prescription] --> G
-    C -- No --> G[Set quantity]
-    G --> H{More items?}
-    H -- Yes --> B
-    H -- No --> I[Optional: choose customer, discount]
-    I --> J[Choose payment method → Confirm]
+    A([Эхлэл]) --> B[Эм хайж сагсанд нэмэх]
+    B --> C{Жортой эм үү?}
+    C -- Тийм --> D{Эм зүйч нэвтэрсэн<br/>эсвэл зөвшөөрсөн үү?}
+    D -- Үгүй --> E[Эмийг хориглож, эм зүйч дуудах] --> B
+    D -- Тийм --> F[Жор бүртгэх / сонгох] --> G
+    C -- Үгүй --> G[Тоо оруулах]
+    G --> H{Өөр эм байна уу?}
+    H -- Тийм --> B
+    H -- Үгүй --> I[Сонголтоор: үйлчлүүлэгч, хөнгөлөлт]
+    I --> J[Төлбөрийн хэлбэр сонгох → Баталгаажуулах]
     J --> K[[BEGIN TRANSACTION]]
-    K --> L{For each line: sellable stock<br/>≥ quantity?}
-    L -- No --> M[[ROLLBACK]] --> N[Show which item is short] --> G
-    L -- Yes --> O[Insert order + order_items<br/>with current prices]
-    O --> P[Allocate batches FEFO:<br/>earliest expiry first]
-    P --> Q[Insert SALE movements<br/>trigger decreases quantity_remaining]
-    Q --> R[Set totals, status COMPLETED, PAID]
+    K --> L{Мөр бүрд: зарах боломжтой<br/>үлдэгдэл ≥ тоо?}
+    L -- Үгүй --> M[[ROLLBACK]] --> N[Аль эм дутууг харуулах] --> G
+    L -- Тийм --> O[orders + order_items<br/>одоогийн үнээр нэмэх]
+    O --> P[FEFO-оор цуврал хуваарилах:<br/>эрт дуусахыг түрүүлж]
+    P --> Q[SALE хөдөлгөөн нэмэх<br/>триггер quantity_remaining-ийг хасна]
+    Q --> R[Нийт дүн, COMPLETED, PAID төлөв тавих]
     R --> S[[COMMIT]]
-    S --> T[Show receipt]
-    T --> U([End])
+    S --> T[Баримт харуулах]
+    T --> U([Төгсгөл])
 ```
 
 ### C. Refund
 
 ```mermaid
 flowchart TD
-    A([Start]) --> B[Open completed order]
-    B --> C[Choose lines & quantities to return, reason]
-    C --> D{qty ≤ sold − already returned?}
-    D -- No --> E[Show error] --> C
-    D -- Yes --> F[Mark returned stock resellable or not]
+    A([Эхлэл]) --> B[Дууссан захиалгыг нээх]
+    B --> C[Буцаах мөр, тоо, шалтгааныг сонгох]
+    C --> D{тоо ≤ зарсан − өмнө буцаасан?}
+    D -- Үгүй --> E[Алдаа харуулах] --> C
+    D -- Тийм --> F[Буцаасан эмийг дахин зарах эсэхийг тэмдэглэх]
     F --> G[[BEGIN TRANSACTION]]
-    G --> H[RETURN +qty to the original batches<br/>latest-allocated first]
-    H --> I{Resellable?}
-    I -- No --> J[WRITE_OFF −qty with reason]
-    I -- Yes --> K
-    J --> K[Update quantity_returned,<br/>refunded_amount, payment_status]
-    K --> L{Everything returned?}
-    L -- Yes --> M[status = REFUNDED]
-    L -- No --> N[status stays COMPLETED]
-    M & N --> O[[COMMIT]] --> P([End])
+    G --> H[Анхны цувралд RETURN +тоо<br/>сүүлд хуваарилснаас эхэлнэ]
+    H --> I{Дахин зарах уу?}
+    I -- Үгүй --> J[WRITE_OFF −тоо, шалтгаантай]
+    I -- Тийм --> K
+    J --> K[quantity_returned, refunded_amount,<br/>payment_status шинэчлэх]
+    K --> L{Бүгдийг буцаасан уу?}
+    L -- Тийм --> M[төлөв = REFUNDED]
+    L -- Үгүй --> N[төлөв COMPLETED хэвээр]
+    M & N --> O[[COMMIT]] --> P([Төгсгөл])
 ```
 
 ### D. Daily expiry check
 
 ```mermaid
 flowchart TD
-    A([App opens / dashboard refresh]) --> B[Read active batches with stock]
-    B --> C{expiry_date < today?}
-    C -- Yes --> D[Mark EXPIRED:<br/>exclude from sale, red alert]
-    C -- No --> E{expiry ≤ today + warning days?}
-    E -- Yes --> F[Mark NEAR EXPIRY: amber alert]
-    E -- No --> G[OK]
-    D --> H[Pharmacist writes off<br/>WRITE_OFF movement]
+    A([Апп нээгдэх / тойм шинэчлэгдэх]) --> B[Үлдэгдэлтэй идэвхтэй цувралуудыг унших]
+    B --> C{expiry_date < өнөөдөр?}
+    C -- Тийм --> D[EXPIRED гэж тэмдэглэх:<br/>борлуулалтаас хасах, улаан анхааруулга]
+    C -- Үгүй --> E{дуусах огноо ≤ өнөөдөр + анхааруулах хоног?}
+    E -- Тийм --> F[NEAR EXPIRY гэж тэмдэглэх: шар анхааруулга]
+    E -- Үгүй --> G[Хэвийн]
+    D --> H[Эм зүйч актлах<br/>WRITE_OFF хөдөлгөөн]
 ```
 
 ## 4.5 Sequence diagram — checkout
 
 ```mermaid
 sequenceDiagram
-    actor C as Cashier
+    actor C as Кассчин
     participant UI as SellScreen
     participant S as services/sales.ts
     participant R as runInTransaction
     participant DB as SQLite
 
-    C->>UI: Tap "Confirm sale"
-    UI->>S: checkout(cart, customer, payment, discount)
-    S->>S: check permissions, Rx lines have prescription
+    C->>UI: "Борлуулалт батлах" дарах
+    UI->>S: checkout(сагс, үйлчлүүлэгч, төлбөр, хөнгөлөлт)
+    S->>S: эрх болон жортой эмийн жорыг шалгах
     S->>R: runInTransaction()
     R->>DB: BEGIN
-    loop each cart line
+    loop сагсны мөр бүр
         R->>DB: SELECT sellable batches ORDER BY expiry_date
-        DB-->>R: batches
-        alt not enough stock
+        DB-->>R: цувралууд
+        alt үлдэгдэл хүрэлцэхгүй
             R->>DB: ROLLBACK
             R-->>S: InsufficientStock(medicine)
-            S-->>UI: error
-            UI-->>C: "Only 4 left of Amoxicillin"
+            S-->>UI: алдаа
+            UI-->>C: "Амоксициллин ердөө 4 үлдсэн"
         end
     end
     R->>DB: INSERT orders (PENDING), order_items
     R->>DB: INSERT stock_movements (SALE, −n)
-    Note over DB: trigger trg_movement_apply:<br/>quantity_remaining −= n
-    R->>DB: UPDATE orders SET totals, COMPLETED, PAID
-    Note over DB: trigger trg_orders_status checks<br/>items, totals and allocations
+    Note over DB: trg_movement_apply триггер:<br/>quantity_remaining −= n
+    R->>DB: UPDATE orders SET нийт дүн, COMPLETED, PAID
+    Note over DB: trg_orders_status триггер мөр,<br/>нийт дүн, хуваарилалтыг шалгана
     R->>DB: COMMIT
     R-->>S: order_id
-    S-->>UI: receipt data
-    UI-->>C: Receipt
+    S-->>UI: баримтын мэдээлэл
+    UI-->>C: Баримт
 ```
 
 ## 4.6 State diagrams
@@ -186,12 +186,12 @@ sequenceDiagram
 
 ```mermaid
 stateDiagram-v2
-    [*] --> PENDING : cart saved
-    [*] --> COMPLETED : checkout (paid)
-    PENDING --> COMPLETED : checkout (stock deducted)
-    PENDING --> CANCELLED : cancel (no stock change)
-    COMPLETED --> COMPLETED : partial refund
-    COMPLETED --> REFUNDED : full refund (stock returned)
+    [*] --> PENDING : сагс хадгалсан
+    [*] --> COMPLETED : төлбөр тооцоо (төлсөн)
+    PENDING --> COMPLETED : төлбөр тооцоо (нөөц хасагдсан)
+    PENDING --> CANCELLED : цуцлах (нөөц өөрчлөгдөхгүй)
+    COMPLETED --> COMPLETED : хэсэгчилсэн буцаалт
+    COMPLETED --> REFUNDED : бүрэн буцаалт (нөөц буцсан)
     CANCELLED --> [*]
     REFUNDED --> [*]
 ```
@@ -203,33 +203,33 @@ order holds no stock.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> SELLABLE : received
-    SELLABLE --> NEAR_EXPIRY : within warning days
-    NEAR_EXPIRY --> EXPIRED : expiry date passed
-    SELLABLE --> DEPLETED : remaining = 0
-    NEAR_EXPIRY --> DEPLETED : remaining = 0
-    DEPLETED --> SELLABLE : return / positive adjustment
-    SELLABLE --> QUARANTINED : recall / quarantine
-    NEAR_EXPIRY --> QUARANTINED : recall / quarantine
-    QUARANTINED --> SELLABLE : released
-    EXPIRED --> DEPLETED : written off
+    [*] --> SELLABLE : хүлээн авсан
+    SELLABLE --> NEAR_EXPIRY : анхааруулах хугацаанд орсон
+    NEAR_EXPIRY --> EXPIRED : дуусах огноо өнгөрсөн
+    SELLABLE --> DEPLETED : үлдэгдэл = 0
+    NEAR_EXPIRY --> DEPLETED : үлдэгдэл = 0
+    DEPLETED --> SELLABLE : буцаалт / нэмэх тохируулга
+    SELLABLE --> QUARANTINED : татан авалт / тусгаарлалт
+    NEAR_EXPIRY --> QUARANTINED : татан авалт / тусгаарлалт
+    QUARANTINED --> SELLABLE : чөлөөлсөн
+    EXPIRED --> DEPLETED : акталсан
 ```
 
 ## 4.7 Software architecture
 
 ```mermaid
 flowchart TB
-    subgraph P["Device: src/screens, src/components"]
-        S1[Overview] --- S2[Medicines] --- S3[Inventory] --- S4[Sell / Orders] --- S5[Customers] --- S6[Reports] --- S7[Settings]
+    subgraph P["Төхөөрөмж: src/screens, src/components"]
+        S1[Тойм] --- S2[Эмүүд] --- S3[Нөөц] --- S4[Борлуулалт / Захиалга] --- S5[Үйлчлүүлэгчид] --- S6[Тайлан] --- S7[Тохиргоо]
     end
-    API["POST /api/rpc<br/>checks the session token and role"]
-    subgraph B["Server: src/services"]
-        B1[Accounts & permissions] --- B2[Checkout / FEFO] --- B3[Stock receiving & adjustments] --- B4[Refunds]
+    API["POST /api/rpc<br/>сессийн токен ба эрхийг шалгана"]
+    subgraph B["Сервер: src/services"]
+        B1[Бүртгэл ба эрх] --- B2[Төлбөр тооцоо / FEFO] --- B3[Нөөц хүлээн авах ба тохируулах] --- B4[Буцаалт]
     end
-    subgraph D["Server: src/db"]
-        D1[Schema, triggers, views] --- D2[Read queries & reports<br/>parameterised SQL] --- D3[Transactions]
+    subgraph D["Сервер: src/db"]
+        D1[Схем, триггер, view] --- D2[Унших асуулга ба тайлан<br/>параметртэй SQL] --- D3[Транзакц]
     end
-    DB[("Turso (libSQL) database<br/>shared by every device")]
+    DB[("Turso (libSQL) өгөгдлийн сан<br/>бүх төхөөрөмжид нэг")]
     P -- HTTPS --> API --> B --> D --> DB
 ```
 
