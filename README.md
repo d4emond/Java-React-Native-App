@@ -3,7 +3,7 @@
 PharmaCare is a pharmacy workspace for tracking medicine batches and recording sales. It runs on
 Android, iOS and the web with Expo, and every device shares one cloud database.
 
-[Open the web app](https://java-react-native-app.vercel.app) · [Database and design notes](docs/README.md)
+[Open the web app](https://java-react-native-app.vercel.app) · [Demo video](docs/PharmaCare-demo.mp4) · [Database and design notes](docs/README.md)
 
 Design: [context diagram](docs/04-system-diagrams.md#42-context-diagram-dfd-level-0) · [processing diagram](docs/04-system-diagrams.md#43-processing-diagram-dfd-level-1) · [screen input and output](docs/09-screen-io-design.md)
 
