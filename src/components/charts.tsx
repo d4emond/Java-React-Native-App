@@ -125,9 +125,9 @@ const useStyles = makeStyles((colors) => ({
   tooltipValue: { color: colors.onToast, fontSize: 13, lineHeight: 17, fontWeight: '700', fontVariant: ['tabular-nums'] },
   tooltipName: { color: colors.onToast, fontSize: 11, lineHeight: 15, opacity: 0.8 },
   ticks: { flexDirection: 'row', marginTop: 6 },
-  // Labels may be wider than their column; their neighbours are blank then.
+  // Labels may be wider than their column; their neighbours are blank then. maxWidth lifts the web's 100% cap.
   tickSlot: { flex: 1, minWidth: 0, height: 16, alignItems: 'center', overflow: 'visible' },
-  tick: { position: 'absolute', width: 60, textAlign: 'center', fontSize: 11, lineHeight: 16, color: colors.muted },
+  tick: { position: 'absolute', width: 60, maxWidth: 60, textAlign: 'center', fontSize: 11, lineHeight: 16, color: colors.muted },
   rank: { gap: 10, paddingVertical: 4 },
   rankRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   rankName: { width: '34%', maxWidth: 220, fontSize: 13, color: colors.text },

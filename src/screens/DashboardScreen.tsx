@@ -126,7 +126,7 @@ export function DashboardScreen({ onNavigate }: { onNavigate: Navigate }) {
                 <View style={styles.greetingDot} />
                 <Text style={styles.greeting}>{t('dashboard.hello', { name: user.full_name.trim().split(/\s+/)[0] })}</Text>
               </View>
-              <Text style={[styles.welcomeTitle, compact && styles.welcomeTitleCompact]}>{t('dashboard.welcome')}</Text>
+              <Text style={[styles.welcomeTitle, compact && styles.welcomeTitleCompact]}>{data.settings.pharmacy_name}</Text>
               <Text style={styles.welcomeHint}>{t('dashboard.welcomeHint')}</Text>
             </View>
             {compact ? null : <View style={styles.welcomeArt}><CareArtwork small /></View>}

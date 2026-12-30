@@ -99,7 +99,7 @@ export function LoginScreen() {
             ) : (
               <>
                 <View style={styles.formHeading}>
-                  <View style={styles.formMark}><Icon name={needsSetup ? 'sparkles-outline' : 'finger-print-outline'} size={25} color={colors.primary} /></View>
+                  <View style={styles.formMark}><Icon name={needsSetup ? 'storefront-outline' : 'lock-closed-outline'} size={25} color={colors.primary} /></View>
                   <Text style={styles.formEyebrow}>{t(needsSetup ? 'login.formEyebrow' : 'login.signInEyebrow')}</Text>
                   <Text accessibilityRole="header" aria-level={1} style={[styles.title, split && styles.titleWide]}>{t(needsSetup ? 'login.setupTitle' : 'login.title')}</Text>
                   <Text style={styles.subtitle}>{t(needsSetup ? 'login.setupDescription' : 'login.description')}</Text>
