@@ -1,6 +1,7 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
 import type { Role } from '../services/permissions';
+import { BUSINESS_TABLES } from './schema';
 
 // Read queries for the screens. All writes go through src/services (permission checks + transactions).
 
@@ -358,6 +359,8 @@ export function integrityIssues(db: SQLiteDatabase) {
 export async function databaseCounts(db: SQLiteDatabase, tables: string[]) {
   const counts: Record<string, number> = {};
   for (const t of tables) {
+    // The names come from the client and cannot be bound as parameters.
+    if (!BUSINESS_TABLES.includes(t)) throw new Error('Unknown table');
     const row = await db.getFirstAsync<{ n: number }>(`SELECT COUNT(*) AS n FROM "${t}"`);
     counts[t] = row?.n ?? 0;
   }

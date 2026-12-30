@@ -10,7 +10,7 @@ import * as settings from '../src/services/settings.impl';
 import * as sqlRunner from '../src/db/sqlRunner.impl';
 import * as users from '../src/services/users.impl';
 import { setLanguage, isLanguage } from '../src/i18n/core';
-import { AppError, PermissionError, type SessionUser } from '../src/services/permissions';
+import { AppError, assertCan, can, PermissionError, type SessionUser } from '../src/services/permissions';
 import { ValidationError } from '../src/services/validate';
 import { issueToken, verifyToken } from './auth';
 import { openLibsql } from './libsqlDb';
@@ -23,6 +23,15 @@ const MODULES: Record<string, Record<string, unknown>> = { catalog, inventory, m
 const PUBLIC = new Set(['users.login', 'users.hasAccounts', 'users.createFirstAdministrator']);
 /** Whole modules that only administrators may use (the SQL console and database maintenance). */
 const ADMIN_ONLY = new Set(['sqlRunner', 'migrations']);
+
+/** Read queries take no actor, so who may see whose records is decided here. Returns the arguments to use. */
+function scopeRead(key: string, args: unknown[], actor: SessionUser): unknown[] {
+  if (key === 'repository.listUsers') assertCan(actor, 'users.manage');
+  if (can(actor, 'orders.viewAll')) return args;
+  if (key === 'repository.listOrders') return [{ ...(args[0] as object | undefined), userId: actor.user_id }];
+  if (key === 'repository.getDashboard') return [actor.user_id];
+  return args;
+}
 
 export type RpcRequest = { module?: string; fn?: string; args?: unknown[]; lang?: string };
 export type RpcResponse = { status: number; body: unknown };
@@ -57,6 +66,7 @@ export async function handleRpc(
     await ensureReady(db);
 
     let actor: SessionUser | null = null;
+    let callArgs = args;
     if (!PUBLIC.has(key)) {
       const userId = verifyToken(authorization);
       const row =
@@ -66,9 +76,15 @@ export async function handleRpc(
       if (!row || !row.is_active) return fail(401, 'Your session has expired. Sign in again.');
       actor = { user_id: row.user_id, full_name: row.full_name, username: row.username, role: row.role };
       if (ADMIN_ONLY.has(module!) && actor.role !== 'ADMIN') return fail(403, 'Administrators only.', 'permission');
+      callArgs = scopeRead(key, args, actor);
     }
 
-    const result = await impl(db, ...(entry.actor ? [actor, ...args] : args));
+    const result = await impl(db, ...(entry.actor ? [actor, ...callArgs] : callArgs));
+
+    if (key === 'repository.getOrderDetail' && actor && !can(actor, 'orders.viewAll')) {
+      const detail = result as Awaited<ReturnType<typeof repository.getOrderDetail>>;
+      if (detail && detail.order.user_id !== actor.user_id) return fail(403, new PermissionError('orders.viewAll').message, 'permission');
+    }
 
     if (key === 'users.login') {
       const user = result as SessionUser;

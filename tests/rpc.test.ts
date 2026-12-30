@@ -70,6 +70,33 @@ describe('shared backend', () => {
     assert.equal((await call('reports', 'runReport', ['profit', { from: '2020-01-01', to: '2030-01-01' }], cashierToken)).status, 403);
   });
 
+  test('a cashier reads only their own sales and never the staff list', async () => {
+    const staff = body(await call('repository', 'listUsers', [], adminToken)).result as { user_id: number; username: string }[];
+    const idOf = (name: string) => staff.find((u) => u.username === name)!.user_id;
+    for (const name of ['ana', 'cashier1']) {
+      await db.runAsync("INSERT INTO orders (order_number, user_id, status) VALUES (?, ?, 'PENDING')", `T-${name}`, idOf(name));
+    }
+    const orders = async (token: string, filter: object = {}) =>
+      body(await call('repository', 'listOrders', [filter], token)).result as { order_id: number; order_number: string }[];
+    const all = await orders(adminToken);
+    assert.equal(all.length, 2);
+    assert.deepEqual((await orders(cashierToken, { userId: idOf('ana') })).map((o) => o.order_number), ['T-cashier1']);
+
+    const orderId = (name: string) => all.find((o) => o.order_number === `T-${name}`)!.order_id;
+    assert.equal((await call('repository', 'getOrderDetail', [orderId('ana')], cashierToken)).status, 403);
+    assert.equal((await call('repository', 'getOrderDetail', [orderId('cashier1')], cashierToken)).status, 200);
+
+    const dashboard = body(await call('repository', 'getDashboard', [null], cashierToken)).result;
+    assert.deepEqual(dashboard.recent.map((o: { order_number: string }) => o.order_number), ['T-cashier1']);
+    assert.equal((await call('repository', 'listUsers', [], cashierToken)).status, 403);
+  });
+
+  test('table names from the client cannot carry SQL', async () => {
+    assert.equal(body(await call('repository', 'databaseCounts', [['users']], cashierToken)).result.users, 2);
+    const injected = await call('repository', 'databaseCounts', [['users" WHERE "role" = \'ADMIN\' --']], cashierToken);
+    assert.equal(body(injected).ok, false);
+  });
+
   test('a deactivated user loses access immediately', async () => {
     const users = body(await call('repository', 'listUsers', [], adminToken)).result as { user_id: number; username: string }[];
     const id = users.find((u) => u.username === 'cashier1')!.user_id;
