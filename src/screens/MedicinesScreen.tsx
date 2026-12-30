@@ -114,7 +114,7 @@ export function MedicinesScreen({ intent, onNavigate }: { intent?: Intent | null
             can(user, 'categories.write') ? (
               <Button title={t('more.categories')} icon="pricetags-outline" onPress={() => onNavigate('more', 'categories')} />
             ) : undefined
-          ) : canEdit ? <Button title={t('medicines.add')} icon="add" onPress={openNew} disabled={!categories} /> : undefined
+          ) : canEdit ? <Button title={t('medicines.add')} icon="add" onPress={() => openNew()} disabled={!categories} /> : undefined
         }
       />
       <View onLayout={({ nativeEvent }) => setTableLayout(nativeEvent.layout.width >= 680)}>

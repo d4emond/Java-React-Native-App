@@ -38,10 +38,10 @@ export function useMedicineForm(categories: Category[] | undefined, onCreated?: 
   const { errors, error, saving, submit, reset } = useSubmit();
   const run = useAction();
 
-  const openNew = async () => {
+  const openNew = async (brandName = '') => {
     const settings = await getSettings(db);
     reset();
-    setForm(emptyForm(settings.default_min_stock));
+    setForm({ ...emptyForm(settings.default_min_stock), brand_name: brandName });
     setEditing('new');
   };
 

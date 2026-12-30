@@ -78,7 +78,7 @@ Every input field, rule and output, with screenshots, is in [chapter 9](09-scree
 - Segments: **Batches** / **Movement log**; filter chips: All, Sellable, Near expiry, Expired, Quarantined, Empty.
 - Row: medicine, batch no., remaining / received, expiry date with coloured chip, supplier.
 - **Receive stock** (form from activity diagram A).
-- **Add medicine** (same form as Medicines); saving it opens Receive stock with the new medicine selected.
+- **Add medicine** from the medicine dropdown in Receive stock (same form as Medicines); once saved it is selected.
 - Batch detail: movement timeline (+40 RECEIPT, −3 SALE PC-…-0007, −1 ADJUSTMENT "count"), buttons **Adjust**, **Write off**, **Quarantine**.
 
 ### Orders
