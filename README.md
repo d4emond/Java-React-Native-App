@@ -70,6 +70,8 @@ For a throw-away demo database with sample inventory and sales, run the server w
 | Khosbayar | Pharmacist | `khosbayar` | `pharm123` |
 | Munkhbileg | Cashier | `munkhbileg` | `cashier123` |
 
+The same three accounts also work on the [live web app](https://java-react-native-app.vercel.app), from any device. It holds sample data only; change these passwords before real use.
+
 ## Workflows
 
 | Screen | Actions |
