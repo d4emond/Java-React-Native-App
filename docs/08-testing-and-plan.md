@@ -79,7 +79,7 @@ the forms, a prescription sale with its receipt, and dark mode, with no script e
 | Integrity check screen | ✅ Settings, and the database console's health check |
 | Motion system (sheets, press feedback, sliding indicators, list entrance, count-up; reduce-motion aware) | ✅ `src/components/motion.tsx` |
 | PENDING (saved) carts — FR-12 | ⏳ Schema and state machine ready, no screen yet |
-| Sales by payment method report, barcode scanning, Expo Router navigation | ⏳ Future work |
+| Barcode scanning, Expo Router navigation | ⏳ Future work |
 
 ## 8.4 Roadmap
 
