@@ -1,6 +1,6 @@
 # 4. System Diagrams
 
-The context and processing diagrams are images, ready to place in a report (SVG and PNG in [`diagrams/`](diagrams)). The others are
+The context and processing diagrams are images (SVG and PNG in [`diagrams/`](diagrams)). The others are
 Mermaid, so GitHub renders them; paste one into mermaid.live to export it.
 
 ## 4.1 Use case diagram
@@ -11,7 +11,7 @@ flowchart LR
     Pharm(["👤 Pharmacist"])
     Cash(["👤 Cashier"])
 
-    subgraph PharmaCare["PharmaCare mobile app"]
+    subgraph PharmaCare["PharmaCare app"]
         UC1([Log in / log out])
         UC2([View dashboard])
         UC3([Search medicines])
@@ -27,12 +27,11 @@ flowchart LR
         UC13([View reports])
         UC14([Manage staff accounts])
         UC15([Change settings])
-        UC16([Back up / restore database])
     end
 
     Cash --- UC1 & UC2 & UC3 & UC4 & UC5 & UC6
     Pharm --- UC7 & UC8 & UC9 & UC10 & UC11 & UC12 & UC13
-    Admin --- UC14 & UC15 & UC16
+    Admin --- UC14 & UC15
 
     UC5 -. "«include»" .-> UC3
     UC5 -. "«extend» Rx item" .-> UC7
@@ -245,18 +244,16 @@ flowchart TB
 
 | Component | Choice | Notes |
 | --- | --- | --- |
-| Framework | **Expo (React Native)**, SDK 58 | Already used by this repository |
+| Framework | **Expo (React Native)**, SDK 58 | One code base for Android, iOS and the web |
 | Language | TypeScript | |
-| Database | **`expo-sqlite`** | Transactions, versioned migrations (`src/db/migrations.ts`, `PRAGMA user_version`), WAL on native, `backupDatabaseAsync` for backup/restore |
+| Database | **Turso (libSQL)** through `@libsql/client` | `server/libsqlDb.ts` gives it the same async API as `expo-sqlite`; versioned migrations in `src/db/migrations.impl.ts` |
+| Server | One **Vercel** function, `api/rpc.ts` | Checks the sign-in token and role, then runs the service |
 | Navigation | Custom bottom tabs + a "More" menu; move to **Expo Router** if more screens are added | — |
 | Password hashing | PBKDF2-HMAC-SHA256 in plain TypeScript (`src/services/password.ts`) | No native module needed; verified against Node's crypto |
-| Backup file sharing (future) | `expo-sharing` + `expo-file-system` / `expo-document-picker` | To copy the backup off the phone; install with `npx expo install` |
-| Tests | Node's test runner + built-in `node:sqlite` running the real schema and services (`npm test`) | 48 automated tests |
+| Tests | Node's test runner against the real schema and services, on `node:sqlite` and a local libSQL file (`npm test`) | 70 automated tests |
 
-### Transactions in expo-sqlite
+### Transactions
 
-`withExclusiveTransactionAsync` opens a **second connection**, where `PRAGMA foreign_keys` is off (and can't be switched
-on inside a transaction), and it isn't available on web. The app therefore uses `withTransactionAsync` on the main
-connection and serialises all write operations through one queue (`src/db/transaction.ts`), so two writes can never
-interleave. Screen reads (`useDbQuery`) go through the same queue: on a single connection an open transaction is visible
-to every statement, so a read sent mid-checkout would otherwise see — and keep showing — rows that are later rolled back.
+Transactions run on the server, next to the database. `server/libsqlDb.ts` opens a libSQL write transaction for each
+checkout, refund or stock change and rolls it back if any step fails, so two devices selling the same batch cannot
+oversell it. Within one server instance, `src/db/transaction.ts` also queues writes so that two can never interleave.

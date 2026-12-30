@@ -3,7 +3,7 @@
 
 Project PharmaCare {
   database_type: 'SQLite'
-  Note: 'Offline pharmacy app. Money = whole MNT. Dates = YYYY-MM-DD text.'
+  Note: 'PharmaCare database. Money = whole MNT. Dates = YYYY-MM-DD text.'
 }
 
 Table users {

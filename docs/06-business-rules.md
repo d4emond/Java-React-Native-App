@@ -71,18 +71,18 @@
 | Reports | ✅ all | ✅ all but profit | ⚠️ own sales today |
 | Manage staff accounts | ✅ | ❌ | ❌ |
 | Settings | ✅ | ❌ | ❌ |
-| Backup / restore | ✅ | ❌ | ❌ |
-| SQL console (dev tool) | ✅ | ❌ | ❌ |
+| SQL console | ✅ | ❌ | ❌ |
 
-Permissions are checked in the business-logic function that performs the action (e.g. `receiveBatch` checks the
-role), not only by hiding the button.
+Permissions are checked on the server, in the function that performs the action (e.g. `receiveBatch` checks the
+role), not only by hiding the button. Read queries are limited in `server/rpc.ts`: a cashier receives only their own
+orders and dashboard sales, and only an administrator can list staff accounts.
 
 ## 6.4 Security and privacy
 
 - Passwords: per-user random salt + slow hash. Never log or display them.
-- Auto-lock after `auto_lock_minutes` of inactivity; the current user must log in again.
-- SQL: always use parameterised queries (`?` placeholders), never string-concatenated user input.
+- Auto-lock after `auto_lock_minutes` of inactivity, also when the connection is down; the current user must log in again.
+- Sign-in tokens last 12 hours. When the server refuses a token, the app returns to the sign-in screen.
+- SQL: always use parameterised queries (`?` placeholders). Table names cannot be parameters, so they are checked against a fixed list.
 - Customer data: name and phone only by default; no health data. Don't write customer data to console logs.
-- Backups contain all data: tell the user to keep backup files private. Optional: encrypt the database with
-  SQLCipher (`expo-sqlite` config plugin option `useSQLCipher`), which needs a development build.
+- Backups contain all data: limit who can open the Turso dashboard.
 - Regulatory: before real use, check local pharmacy law on prescription records, retention periods and who may dispense.

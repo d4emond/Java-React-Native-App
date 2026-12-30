@@ -21,10 +21,10 @@ The screenshots use sample records. See also the [sign-in screen](docs/screensho
 Android / iOS / web app  ──HTTPS──▶  /api/rpc (Vercel function)  ──▶  Turso (libSQL) database
 ```
 
-- The screens call the same service functions as before (`src/services/*`, `src/db/repository`). On the
+- The screens call service functions (`src/services/*`, `src/db/repository`). On the
   device those are thin stubs that send the call to `POST /api/rpc`; the real code (`*.impl.ts`) runs only on the server.
 - The server signs you in (PBKDF2 password check), issues a 12-hour token, and re-reads your role from the
-  database on every request, so permissions and deactivated accounts are enforced server-side. The SQL
+  database on every request, so permissions and deactivated accounts are enforced server-side. Cashiers receive only their own sales. The SQL
   console and database maintenance are administrator-only.
 - Transactions (checkout, refunds, stock) run on the server next to the database, so two devices selling the
   same batch cannot oversell it; the schema's triggers and constraints still apply.
@@ -78,7 +78,7 @@ For a throw-away demo database with sample inventory and sales, run the server w
 | Medicines | Search by name or barcode, check stock, and manage the catalogue. |
 | Sell | Build a cart, record prescriptions for Rx items, take payment, work out the change, and issue a receipt. |
 | Inventory | Receive batches, check expiry dates, and view the stock movement log. |
-| More | Open orders and refunds, reports, customers, suppliers, staff accounts, settings, and backups. |
+| More | Open orders and refunds, reports, customers, suppliers, staff accounts, and settings. |
 
 Language and theme can be switched from the app bar, desktop sidebar, or Settings. Mongolian is the default.
 The interface also supports English, and choices are saved on the device.
@@ -113,6 +113,6 @@ npx expo export --platform web
 | `src/db/` | SQLite schema, migrations, queries and sample data (`*.impl.ts` run on the server) |
 | `src/rpc/` | Client that sends service calls to the API |
 | `src/services/` | Checkout, inventory, permissions and accounts |
-| `tests/` | Database, workflow and translation tests |
+| `tests/` | Database, server, workflow and translation tests |
 
 Bundled blister-pack photo by [Melany](https://unsplash.com/photos/a-close-up-of-a-pack-of-pills-on-a-table-VK8-NUvKdqQ).

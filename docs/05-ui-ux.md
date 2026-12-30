@@ -24,8 +24,8 @@ flowchart TD
     T5 --> SU[Suppliers]
     T5 --> RP[Reports]
     T5 --> US[Staff accounts]
-    T5 --> ST[Settings & backup]
-    T5 --> SQL[SQL console — dev only]
+    T5 --> ST[Settings]
+    T5 --> SQL[SQL console: administrator only]
 ```
 
 The same five tabs appear in a bottom bar on phones and a sidebar on wider screens. Less frequent screens go under **More**.
@@ -43,7 +43,7 @@ Every input field, rule and output, with screenshots, is in [chapter 9](09-scree
 ### Dashboard
 - The heading shows the date alongside shortcuts to a new sale, medicine search, and stock receipt for staff who can receive stock.
 - **Net sales, last 7 days** is a column chart with the week's total and the change from the week before. Hover or tap a column to read its day.
-- A personal greeting and illustrated welcome panel introduce the workspace; labeled sections separate today's metrics from activity and inventory.
+- A banner with the pharmacy name greets the staff member; labeled sections separate today's metrics from activity and inventory.
 - Four cards show net sales and order count for the day, sellable units, and stock value at cost.
 - **Needs attention** opens the relevant expired, expiring or low-stock filter. On phones this panel appears above recent sales.
 - The wider layout pairs recent sales and low stock with the attention queue and batch expiry list.
@@ -92,7 +92,7 @@ Every input field, rule and output, with screenshots, is in [chapter 9](09-scree
 
 ### Settings & More
 - Settings: pharmacy name, expiry warning days, default min stock, auto-lock.
-- Backup: **Create backup** (saves/shares a `.db` file with date in the name), **Restore** (pick file → confirm → app restarts).
+- Backup: a note that backups are managed in the Turso dashboard.
 - Staff accounts (Admin): list, add, change role, deactivate, reset password.
 - About: version, schema version, data counts.
 

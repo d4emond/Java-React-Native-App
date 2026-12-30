@@ -43,7 +43,7 @@ written so each one is unambiguous and the same everywhere in the app.
 | R2 | Best-selling medicines | Medicine, units sold (net of returns), net revenue, share % | Date range, category, top N |
 | R3 | Sales by category | Category, units, net revenue | Date range |
 | R4 | Sales by staff | Staff, orders, net sales | Date range |
-| R5 | Sales by payment method | Method, orders, amount | Date range |
+| R5 | Sales by payment method *(planned, not in the app yet)* | Method, orders, amount | Date range |
 | R6 | Low-stock / reorder list | Medicine, sellable stock, min level, shortfall, last supplier | — |
 | R7 | Expiry report | Medicine, batch, supplier, expiry, days left, remaining, value at cost | Expired / near expiry / all |
 | R8 | Inventory valuation | Category, units, value at cost, value at selling price | — |

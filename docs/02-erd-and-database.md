@@ -184,7 +184,7 @@ erDiagram
     PRESCRIPTIONS    |o--o{ ORDER_ITEMS      : authorizes
 ```
 
-A pre-rendered image of this diagram is in [`erd/pharmacare-erd.png`](erd/pharmacare-erd.png) (and [`.svg`](erd/pharmacare-erd.svg)) for your report. A ready-to-paste version for **dbdiagram.io** is in [`erd/pharmacare.dbml`](erd/pharmacare.dbml). See
+The diagram is also available as an image, [`erd/pharmacare-erd.png`](erd/pharmacare-erd.png) (and [`.svg`](erd/pharmacare-erd.svg)). A ready-to-paste version for **dbdiagram.io** is in [`erd/pharmacare.dbml`](erd/pharmacare.dbml). See
 [§2.10](#210-how-to-draw-the-erd) for drawing it in other tools.
 
 ## 2.4 Relationships and cardinality
@@ -327,15 +327,17 @@ index a query uses (`SEARCH … USING INDEX`) or where it reads a whole table (`
 
 ### Schema versions and migrations
 
-`src/db/migrations.ts` lists every schema change as a numbered migration. On start-up the app reads
-`PRAGMA user_version`, runs the pending migrations in order inside **one** transaction (an upgrade either completes or
-leaves the file untouched), rebuilds the app's triggers and views from their current definitions, and stores the new
+`src/db/migrations.impl.ts` lists every schema change as a numbered migration. On its first request the server reads the
+schema version (kept in the `_schema_meta` table, because hosted libSQL has no `PRAGMA user_version`), runs the pending migrations in order inside **one** transaction (an upgrade either completes or
+leaves the database untouched), rebuilds the app's triggers and views from their current definitions, and stores the new
 version. A database from a newer app version is refused rather than guessed at.
 
 | Version | Change |
 | --- | --- |
 | 1 | Tables, constraints and indexes (§2.3–2.8) |
 | 2 | Expression and partial indexes for daily sales, the stock ledger and FEFO allocation |
+| 3 | Preloaded medicine catalogue; sample staff profiles renamed |
+| 4 | Spelling of the sample cashier account corrected |
 
 Rule for future changes: never edit a migration that has shipped; append version *n + 1*.
 
