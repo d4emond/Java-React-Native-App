@@ -64,7 +64,7 @@ reason below it, and nothing is saved until all fields are right.
 | Input | Control | Required | Rule |
 | --- | --- | --- | --- |
 | Brand name, generic name | Text | Yes | Up to 100 characters |
-| Category | List | Yes | An active category |
+| Category | List | Yes | An active category; administrators can type a new one to add it |
 | Strength | Text | No | Up to 30 characters |
 | Dosage form | List | Yes | One of 13 forms, such as tablet or syrup |
 | Unit sold | Text | Yes | Up to 30 characters, such as "box of 20" |

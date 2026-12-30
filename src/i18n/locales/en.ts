@@ -23,6 +23,8 @@ export const en = {
   'common.previous': 'Previous',
   'common.save': 'Save',
   'common.searchPlaceholder': 'Search…',
+  'common.searchOrAdd': 'Search, or type a new one…',
+  'common.addNamed': 'Add “{name}”',
   'common.select': 'Select…',
   'common.subtotal': 'Subtotal',
   'common.total': 'Total',

@@ -24,6 +24,8 @@ export const mn: Record<TranslationKey, string> = {
   'common.previous': 'Өмнөх',
   'common.save': 'Хадгалах',
   'common.searchPlaceholder': 'Хайх…',
+  'common.searchOrAdd': 'Хайх эсвэл шинээр бичих…',
+  'common.addNamed': '“{name}” нэмэх',
   'common.select': 'Сонгох…',
   'common.subtotal': 'Дүн',
   'common.total': 'Нийт дүн',

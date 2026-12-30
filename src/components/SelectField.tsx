@@ -15,6 +15,7 @@ export function SelectField<T>({
   value,
   options,
   onChange,
+  onCreate,
   placeholder,
   error,
 }: {
@@ -22,6 +23,8 @@ export function SelectField<T>({
   value: T | null;
   options: Option<T>[];
   onChange: (value: T) => void;
+  /** Lets the user add the name they typed when it is not in the list. Resolves to false if it was not saved. */
+  onCreate?: (name: string) => Promise<boolean>;
   placeholder?: string;
   error?: string;
 }) {
@@ -31,11 +34,22 @@ export function SelectField<T>({
   const styles = useStyles();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [creating, setCreating] = useState(false);
   const selected = options.find((o) => o.value === value);
   const filtered = options.filter((o) => o.label.toLowerCase().includes(query.trim().toLowerCase()));
+  const newName = query.trim();
+  const canCreate = !!onCreate && !!newName && !options.some((o) => o.label.toLowerCase() === newName.toLowerCase());
   const close = () => {
     setOpen(false);
     setQuery('');
+  };
+  const create = async () => {
+    setCreating(true);
+    try {
+      if (await onCreate?.(newName)) close();
+    } finally {
+      setCreating(false);
+    }
   };
 
   return (
@@ -77,7 +91,9 @@ export function SelectField<T>({
           </Text>
         }
       >
-        {options.length > 6 ? <SearchBar value={query} onChangeText={setQuery} placeholder={t('common.searchPlaceholder')} /> : null}
+        {onCreate || options.length > 6 ? (
+          <SearchBar value={query} onChangeText={setQuery} placeholder={t(onCreate ? 'common.searchOrAdd' : 'common.searchPlaceholder')} />
+        ) : null}
         <FlatList
           data={filtered}
           keyExtractor={(o) => String(o.value)}
@@ -109,6 +125,7 @@ export function SelectField<T>({
             </Pressable>
           )}
         />
+        {canCreate ? <Button title={t('common.addNamed', { name: newName })} icon="add" loading={creating} onPress={create} style={{ marginTop: 10 }} /> : null}
         <Button title={t('common.cancel')} variant="secondary" onPress={close} style={{ marginTop: 10 }} />
       </ModalFrame>
     </View>

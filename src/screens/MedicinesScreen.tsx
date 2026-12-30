@@ -34,7 +34,7 @@ import { EMONOS_CATALOG_DATE, emonosProductUrl } from '../db/emonosCatalog';
 import { listBatches, listCategories, listMedicines, type Medicine, type MedicineFilter } from '../db/repository';
 import { daysLabel, formatNumber, medicineLabel, money, shortDate } from '../format';
 import { useI18n, type TranslationKey } from '../i18n';
-import { createMedicine, DOSAGE_FORMS, importEmonosMedicines, setMedicineActive, updateMedicine, type DosageForm, type MedicineInput } from '../services/catalog';
+import { createCategory, createMedicine, DOSAGE_FORMS, importEmonosMedicines, setMedicineActive, updateMedicine, type DosageForm, type MedicineInput } from '../services/catalog';
 import { can } from '../services/permissions';
 import { getSettings } from '../services/settings';
 import { friendlyError } from '../db/errors';
@@ -143,6 +143,12 @@ export function MedicinesScreen({ intent, onNavigate }: { intent?: Intent | null
     setDetail(null);
     setEditing(m);
   };
+
+  const addCategory = (category_name: string) =>
+    run(async () => {
+      const id = await createCategory(db, user, { category_name });
+      setForm((f) => ({ ...f, category_id: id }));
+    });
 
   const save = async () => {
     const ok = await submit<unknown>(() => (editing === 'new' ? createMedicine(db, user, form) : updateMedicine(db, user, (editing as Medicine).medicine_id, form)));
@@ -287,6 +293,7 @@ export function MedicinesScreen({ intent, onNavigate }: { intent?: Intent | null
           value={form.category_id}
           onChange={set('category_id')}
           error={errors.category_id}
+          onCreate={can(user, 'categories.write') ? addCategory : undefined}
           options={(categories ?? []).map((c) => ({ value: c.category_id, label: c.category_name }))}
         />
         <View style={styles.pair}>
